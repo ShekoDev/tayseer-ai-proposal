@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مساعد التيسير الذكي – نموذج تجريبي</title>
+<meta name="claude:search" content="نموذج تجريبي تفاعلي لمساعد حجز فنادق ذكي على واتساب لشركة حجز فنادق في مكة والمدينة. يكتب الزائر طلبه بالعربي فيرد المساعد بخيارات فنادق ورابط دفع، وتعرض لوحة جانبية ما يفهمه النظام وحالة العميل. يشبه محاكي محادثة واتساب للأعمال.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F1FC,#140a22);--ink:light-dark(#1E1530,#EEE7F8);--mut:light-dark(#5E5470,#B9ADCC);--card:light-dark(#fff,#21133a);--line:light-dark(#E4DAF2,#3a2a55);--pri:#5B2A9E;--wa:light-dark(#EFE7DE,#0f1a17);--me:light-dark(#DCF8C6,#0b4a3a);--bot:light-dark(#fff,#1f2c33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Almarai,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid #8B5CF6;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="embed">
+<style>
+.embed header{display:none}
+header{background:#270740;color:#fff;padding:28px 16px 22px}
+.w{max-width:1200px;margin:0 auto}
+header h1{margin:0 0 6px;font-size:clamp(26px,4vw,40px);line-height:1.15}
+header p{margin:0;color:#DCCFF0;max-width:760px}
+.note{margin-top:10px;font-size:13px;color:#C9B8E6}
+</style>
+<header><div class="w">
+<h1>مساعد التيسير الذكي على واتساب</h1>
+<p>اكتب طلبك كما يكتبه أي عميل، وشاهد المساعد يرد ويعرض الفنادق ويرسل رابط الدفع. وفي الجانب ترى ما فهمه النظام وحالة العميل.</p>
+<div class="note">نموذج تجريبي للعرض: الفنادق والأسعار والمسافات أمثلة، وفي النسخة الحقيقية تأتي من نظام الحجز. غير متصل بأي حساب واتساب حقيقي.</div>
+</div></header>
+
+<style>
+main{display:flex;flex-wrap:wrap;gap:20px;padding:20px 16px 40px}
+.phone{flex:1 1 420px;max-width:520px;margin-inline:auto;background:var(--wa);border-radius:24px;border:1px solid var(--line);display:flex;flex-direction:column;height:min(720px,82vh);overflow:hidden}
+.top{background:#075E54;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--pri);display:flex;align-items:center;justify-content:center;font-weight:800}
+.top small{display:block;color:#CFE9E4;font-size:12px}
+#log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:86%;padding:9px 12px;border-radius:12px;font-size:15px;line-height:1.7;white-space:pre-line;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.u{align-self:flex-start;background:var(--me)}
+.b{align-self:flex-end;background:var(--bot)}
+.sys{align-self:center;font-size:12px;color:var(--mut);background:transparent;box-shadow:none}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.opts button,.chips button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:6px 12px;text-align:start}
+.opts button strong{color:var(--pri)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 12px;border-top:1px solid var(--line);background:var(--card)}
+.chips button{flex:none;border-radius:999px;font-size:14px}
+form{display:flex;gap:8px;padding:10px 12px;background:var(--card)}
+form input{flex:1;min-height:44px;border-radius:999px;border:1px solid var(--line);padding:0 16px;font-size:16px;background:var(--bg);color:var(--ink)}
+form button{min-width:48px;min-height:44px;border-radius:999px;border:0;background:#1F8F55;color:#fff;font-weight:800;cursor:pointer;padding:0 16px}
+.typing{align-self:flex-end;color:var(--mut);font-size:13px}
+</style>
+<main class="w">
+<section class="phone" aria-label="محاكي محادثة واتساب">
+<div class="top"><div class="av" aria-hidden="true">ت</div><div><strong>التيسير العالمية</strong><small>حساب أعمال · يرد فورًا</small></div></div>
+<div id="log" aria-live="polite"></div>
+<div class="chips" id="chips"></div>
+<form id="f"><label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden">رسالتك</label><input id="q" autocomplete="off" placeholder="اكتب طلبك… مثلًا: أبي فندق قريب من الحرم لـ 4 أشخاص 3 ليالي"><button type="submit" aria-label="إرسال">إرسال</button></form>
+</section>
+
+<style>
+aside{flex:1 1 340px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h2{margin:0 0 10px;font-size:19px;color:light-dark(#3A1470,#D7C4F7)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px}
+dt{color:var(--mut)}dd{margin:0;font-weight:700}
+.st{display:flex;flex-wrap:wrap;gap:6px}
+.st span{padding:6px 10px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--mut)}
+.st span.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi div{border-radius:12px;background:var(--bg);padding:12px}
+.kpi b{display:block;font-size:26px;color:light-dark(#3A1470,#D7C4F7)}
+.kpi small{color:var(--mut)}
+.act{display:flex;flex-wrap:wrap;gap:8px}
+.act button{min-height:44px;border-radius:10px;border:0;background:var(--pri);color:#fff;padding:0 14px;cursor:pointer}
+.act button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+</style>
+<aside>
+<div class="card"><h2>ما فهمه النظام</h2>
+<dl><dt>المدينة</dt><dd id="d-city">—</dd><dt>عدد الأفراد</dt><dd id="d-ppl">—</dd><dt>عدد الليالي</dt><dd id="d-n">—</dd><dt>التفضيل</dt><dd id="d-pref">—</dd><dt>الفندق المختار</dt><dd id="d-h">—</dd></dl>
+</div>
+<div class="card"><h2>حالة العميل في سجل العملاء</h2>
+<div class="st" id="stage"><span data-s="0">استفسار جديد</span><span data-s="1">عُرضت أسعار</span><span data-s="2">اختار فندق</span><span data-s="3">أُرسل رابط الدفع</span><span data-s="4">محوّل لموظف</span></div>
+</div>
+<div class="card"><h2>مؤشرات المحادثة</h2>
+<div class="kpi"><div><b id="k-rt">—</b><small>زمن أول رد</small></div><div><b id="k-msg">0</b><small>رسائل المساعد</small></div></div>
+</div>
+<div class="card"><h2>جرّب مواقف أخرى</h2>
+<div class="act"><button type="button" id="fu">رسالة متابعة بعد 24 ساعة</button><button type="button" id="hu" class="ghost">العميل يطلب موظفًا</button><button type="button" id="rs" class="ghost">ابدأ من جديد</button></div>
+</div>
+</aside>
+</main>
+
+<script>
+{
+const H={
+ 'مكة':[
+  {n:'فندق 5 نجوم مطل على الحرم (مثال)',s:5,d:'250 م',p:950,tags:['قريب','فاخر']},
+  {n:'فندق 5 نجوم في أبراج الساحة (مثال)',s:5,d:'150 م',p:1100,tags:['قريب','عائلة','كبار']},
+  {n:'فندق 4 نجوم في أجياد (مثال)',s:4,d:'600 م',p:620,tags:['عائلة']},
+  {n:'فندق 4 نجوم في العزيزية (مثال)',s:4,d:'5 كم + نقل',p:380,tags:['اقتصادي','عائلة']},
+  {n:'فندق 3 نجوم اقتصادي (مثال)',s:3,d:'900 م',p:330,tags:['اقتصادي']}],
+ 'المدينة':[
+  {n:'فندق 3 نجوم أمام المسجد النبوي (مثال)',s:3,d:'150 م',p:450,tags:['قريب','اقتصادي','كبار']},
+  {n:'فندق 5 نجوم قرب المسجد النبوي (مثال)',s:5,d:'200 م',p:900,tags:['قريب','فاخر','عائلة']},
+  {n:'فندق اقتصادي في المركزية (مثال)',s:3,d:'700 م',p:280,tags:['اقتصادي']}]};
+const S={ask:null,city:null,ppl:null,n:null,pref:null,h:null,stage:-1,t0:null,msgs:0,last:null};
+const $=id=>document.getElementById(id), log=$('log');
+const ar=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+function add(t,c,opts){const m=document.createElement('div');m.className='m '+c;m.textContent=t;if(opts){const o=document.createElement('div');o.className='opts';opts.forEach(x=>{const b=document.createElement('button');b.type='button';b.innerHTML='';const s=document.createElement('strong');s.textContent=x.t;b.append(s);if(x.d){b.append(' · '+x.d)}b.onclick=x.f;o.append(b)});m.append(o)}log.append(m);log.scrollTop=log.scrollHeight}
+function bot(t,opts,delay){const ty=document.createElement('div');ty.className='typing';ty.textContent='المساعد يكتب…';log.append(ty);log.scrollTop=log.scrollHeight;setTimeout(()=>{ty.remove();add(t,'b',opts);S.msgs++;$('k-msg').textContent=S.msgs;if(S.t0!==null&&$('k-rt').textContent==='—'){$('k-rt').textContent=((performance.now()-S.t0)/1000).toFixed(1)+' ث'}},delay||900)}
+function stage(i){S.stage=Math.max(S.stage,i);document.querySelectorAll('#stage span').forEach(s=>s.classList.toggle('on',+s.dataset.s===i))}
+function side(){$('d-city').textContent=S.city||'—';$('d-ppl').textContent=S.ppl?S.ppl+' أشخاص':'—';$('d-n').textContent=S.n?S.n+' ليالي':'—';$('d-pref').textContent=S.pref||'—';$('d-h').textContent=S.h?S.h.n:'—'}
+function chips(list){const c=$('chips');c.textContent='';list.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>send(t);c.append(b)})}
+function parse(t){t=ar(t);
+ if(/مك|الحرم المكي|makkah|mecca/i.test(t))S.city='مكة';
+ if(/مدين|النبوي|madinah|medina/i.test(t))S.city='المدينة';
+ let m=t.match(/(\d+)\s*(أشخاص|اشخاص|افراد|أفراد|نفر|شخص|بالغ)/)||t.match(/لـ?\s*(\d+)/);if(m)S.ppl=+m[1];
+ if(/عائل|أطفال|اطفال|عيال/.test(t)){S.pref='مناسب للعائلات'}
+ if(/كبار|والد|كرسي|مسن/.test(t))S.pref='كبار السن (قريب وبدون مشي طويل)';
+ if(/رخيص|اقتصاد|ميزاني|ارخص|أرخص/.test(t))S.pref='اقتصادي';
+ if(/قريب|قرب|إطلال|اطلال/.test(t)&&!S.pref)S.pref='الأقرب للحرم';
+ let n=t.match(/(\d+)\s*(ليالي|ليال|ليلة|ليله|أيام|ايام|يوم)/);if(n)S.n=+n[1];
+ if(/من الخميس.*(للأحد|الأحد|للاحد|الاحد)/.test(t))S.n=3;
+ side()}
+function pick(){const key={'مناسب للعائلات':'عائلة','اقتصادي':'اقتصادي','الأقرب للحرم':'قريب'}[S.pref]||(S.pref&&S.pref.startsWith('كبار')?'كبار':'قريب');let l=H[S.city].filter(h=>h.tags.includes(key));if(l.length<3)l=l.concat(H[S.city].filter(h=>!l.includes(h)));return l.slice(0,3)}
+function offer(){const n=S.n||1, rooms=Math.max(1,Math.ceil((S.ppl||2)/2));const l=pick();stage(1);
+ bot('حياك الله. هذي أنسب 3 خيارات لـ'+(S.ppl||2)+' أشخاص، '+n+' ليالي في '+S.city+' ('+rooms+(rooms>1?' غرف':' غرفة')+'):',l.map(h=>({t:h.n,d:h.s+' نجوم · '+h.d+' · '+(h.p*n*rooms).toLocaleString('ar-SA')+' ر.س الإجمالي',f:()=>choose(h)})));
+ chips(['أبي أرخص','عندكم إفطار؟','الإلغاء كيف؟'])}
+function choose(h){S.h=h;side();add('أبي '+h.n,'u');stage(2);
+ bot('اختيار موفق. '+h.n+'، '+h.d+' من الحرم.\nالإلغاء مجاني حتى 72 ساعة قبل الوصول (شرط تجريبي).\nأرسل لك رابط الدفع (مدى / Apple Pay)؟',[{t:'إيه أرسله',f:()=>{add('إيه أرسله','u');pay()}},{t:'أبي أكلم موظف',f:()=>{add('أبي أكلم موظف','u');human()}}]);chips(['إيه أرسله','أبي أكلم موظف'])}
+function pay(){stage(3);bot('تم. هذا رابط الدفع الآمن: altayseerint.com/pay/•••• (رابط تجريبي)\nبعد الدفع بيوصلك التأكيد هنا، وأول ما يأكّد الفندق نرسل لك رقم التأكيد.');chips(['شكرًا'])}
+function human(){stage(4);bot('أكيد. حوّلت طلبك لزميلي في فريق الحجوزات، وأرسلت له ملخص طلبك كامل عشان ما تعيد كلامك. بيرد عليك خلال دقائق.');add('ملخص للموظف: '+(S.city||'—')+' · '+(S.ppl||'—')+' أشخاص · '+(S.n||'—')+' ليالي · '+(S.pref||'—')+(S.h?' · مهتم بـ '+S.h.n:''),'sys')}
+function send(t){t=t.trim();if(!t)return;if(S.t0===null)S.t0=performance.now();add(t,'u');S.last=t;if(S.stage<0)stage(0);const tn=ar(t);if(S.ask==='ppl'&&/^\s*\d+\s*$/.test(tn))S.ppl=+tn.trim();if(S.ask==='n'){if(/ليلتين|ليلتان/.test(tn))S.n=2;else if(/^\s*\d+\s*$/.test(tn))S.n=+tn.trim()}S.ask=null;parse(t);
+ if(/موظف|انسان|إنسان|شخص حقيقي/.test(t))return human();
+ if(/الغاء|إلغاء/.test(t))return bot('الإلغاء مكتوب على كل غرفة قبل الدفع. أغلب الخيارات اللي عرضتها: مجاني حتى 72 ساعة قبل الوصول (شرط تجريبي).');
+ if(/افطار|إفطار|فطور/.test(t))return bot('أغلب الفنادق عندها خيار مع إفطار بسعر إضافي. أعرض لك الأسعار مع الإفطار؟',null);
+ if(/أرخص|ارخص/.test(t)&&S.city){S.pref='اقتصادي';side();return offer()}
+ if(/إيه أرسله|ايه ارسله/.test(t)&&S.h)return pay();
+ if(/شكر/.test(t))return bot('العفو، تقبّل الله منك. وأي وقت تحتاجنا احنا هنا 24 ساعة.');
+ if(!S.city){chips(['مكة','المدينة']);S.ask='city';return bot('حياك الله في التيسير العالمية. الإقامة في مكة ولا المدينة؟')}
+ if(!S.ppl){chips(['2','4','6']);S.ask='ppl';return bot('كم شخص بيكونون؟')}
+ if(!S.n){chips(['ليلتين','3 ليالي','5 ليالي']);S.ask='n';return bot('كم ليلة تبي؟')}
+ offer()}
+$('f').onsubmit=e=>{e.preventDefault();const q=$('q');send(q.value);q.value=''};
+$('fu').onclick=()=>{add('— بعد 24 ساعة —','sys');bot(S.h||S.stage>=1?'السلام عليكم، لاحظنا إنك اطّلعت على عروض '+(S.city||'مكة')+'. الأسعار بتتغير مع قرب المواسم، تبي أثبّت لك '+(S.h?S.h.n:'أحد الخيارات')+' اليوم؟ (رسالة متابعة تلقائية)':'السلام عليكم، لو ما زلت تدوّر على فندق في مكة أو المدينة، نقدر نساعدك الحين. (رسالة متابعة تلقائية)',null,600)};
+$('hu').onclick=()=>{add('أبي أكلم موظف','u');human()};
+$('rs').onclick=()=>{Object.assign(S,{city:null,ppl:null,n:null,pref:null,h:null,stage:-1,t0:null,msgs:0});log.textContent='';$('k-rt').textContent='—';$('k-msg').textContent='0';document.querySelectorAll('#stage span').forEach(s=>s.classList.remove('on'));side();start()};
+function start(){add('اليوم','sys');chips(['أبي فندق قريب من الحرم لـ 4 أشخاص 3 ليالي','عائلة في المدينة 5 ليالي','أرخص فندق في مكة'])}
+start();
+}
+</script>
+</body>
+</html>

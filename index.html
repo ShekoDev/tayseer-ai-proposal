@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التيسير العالمية – مقترح قسم الذكاء الاصطناعي</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="موقع عرض تفاعلي لمقترح تأسيس قسم ذكاء اصطناعي وتحول رقمي لشركة حجز فنادق في مكة والمدينة. يبدأ بمشهد ثلاثي الأبعاد للكعبة والطواف، ثم جولة من 8 خطوات يتابعها الزائر بالترتيب: قراءة للوضع الحالي والتحديات ونموذج مساعد واتساب وخريطة فنادق ثلاثية الأبعاد والحلول والتكلفة وخطة التنفيذ على مراحل. ألوان بنفسجية وذهبية بخط عربي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FAF7FE,#140320);--ink:light-dark(#1E1530,#F1EAFB);--soft:light-dark(#584D70,#C9B8E6);--card:light-dark(#FFFFFF,#20093A);--line:light-dark(#E4DAF2,#3A1A5C);--pri:light-dark(#5B2A9E,#B58CF0);--dark:#270740;--gold:#E0B84A;--tint:light-dark(#F1EAFB,#2A0D48)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Almarai',Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:800}h2{font-size:clamp(28px,4.2vw,46px)}h3{font-size:20px}p{margin:0}
+a{color:var(--pri)}button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}.scroll{overflow-x:auto}html{scroll-padding-top:150px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}.src{font-size:13px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--gold);color:var(--dark);font-weight:800;text-decoration:none}.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+
+/* motion */
+.anim .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.anim .rv.in{opacity:1;transform:none}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero .txt>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both}.hero .txt>*:nth-child(2){animation-delay:.12s}.hero .txt>*:nth-child(3){animation-delay:.24s}.hero .txt>*:nth-child(4){animation-delay:.36s}.hero .txt>*:nth-child(5){animation-delay:.5s}
+.btn{transition:transform .18s,box-shadow .18s}.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.22)}
+ .card{transition:transform .25s,box-shadow .25s,border-color .25s}.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(39,7,64,.14)}}
+@keyframes pop{0%{transform:scale(.94);opacity:.4}100%{transform:none;opacity:1}}
+.calc.pop>div{animation:pop .35s ease both}.calc.pop>div:nth-child(n+4){animation-delay:.06s}.calc.pop>div:nth-child(n+7){animation-delay:.12s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(5px)}75%{transform:translateX(-5px)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(224,184,74,.9)}100%{box-shadow:0 0 0 18px rgba(224,184,74,0)}}
+.flash{animation:ring .9s ease-out 2;border-color:var(--gold)!important}
+/* journey */
+.jr div{cursor:default;transition:transform .3s,background .3s,border-color .3s,opacity .3s}
+.jr.play div{opacity:.35}.jr.play div.on{opacity:1;transform:translateY(-4px)}.jr.play div.leak.on{animation:shake .45s ease 1;background:light-dark(#FDECEC,#3A1418)}
+.jr div.leak{cursor:pointer}.jr div.leak::after{content:'اضغط للتفاصيل';display:block;font-size:12px;color:#D9534F;margin-top:6px}
+.jr .walker{position:absolute;inset-block-start:-9px;inset-inline-start:14px;width:18px;height:18px;border-radius:50%;background:var(--gold);border:3px solid var(--card);opacity:0;transition:opacity .3s}
+.jr div.on .walker{opacity:1}
+.jrbar{display:flex;gap:10px;align-items:center;margin-bottom:14px}.jrbar button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--pri);background:transparent;color:var(--pri);font-weight:700}
+/* solutions accordion */
+.sol details{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.sol details.top3{border-color:var(--pri);box-shadow:inset -5px 0 0 var(--pri)}
+.sol details[open]{box-shadow:0 10px 26px rgba(39,7,64,.12)}.sol details.top3[open]{box-shadow:inset -5px 0 0 var(--pri),0 10px 26px rgba(39,7,64,.12)}
+.sol summary{display:grid;grid-template-columns:2.2em minmax(0,1.2fr) minmax(0,1fr) 1.5em;gap:12px;align-items:center;padding:14px 16px;cursor:pointer;list-style:none;min-height:60px}
+.sol summary::-webkit-details-marker{display:none}
+.sol summary i{font-style:normal;font-size:22px;color:var(--pri);transition:transform .25s;justify-self:center}.sol details[open] summary i{transform:rotate(45deg)}
+.sol .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;padding:4px 16px 18px;animation:up .35s ease both}
+.sol .more div{background:var(--tint);border-radius:12px;padding:12px 14px;font-size:15px}.sol .more small{display:block;color:var(--pri);font-weight:700;margin-bottom:4px}
+@media(max-width:700px){.sol summary{grid-template-columns:2.2em minmax(0,1fr) 1.5em}.sol summary span,.sol summary em{grid-column:2}.sol summary i{grid-row:1;grid-column:3}}
+/* hotels list */
+.res div{cursor:pointer;transition:background .2s,transform .2s;border:1.5px solid transparent}.res div.sel{border-color:var(--gold);background:var(--card);transform:translateX(-4px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--dark);color:#FAF7FE}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px}
+.top b{font-size:17px}.top small{color:#C9B8E6;font-size:12.5px;line-height:1.45;border-inline-start:1px solid #6b4a94;padding-inline-start:12px}.top .grow{flex:1}
+.top #pos{font-size:14px;color:var(--gold);white-space:nowrap}
+@media(max-width:600px){.top small{display:none}.top .tlogo{height:30px!important;width:118px!important}}
+.bar{height:4px;background:#3A1460}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tlogo" viewBox="0 0 708.975 179.9" fill="currentColor"><g transform="translate(-196.525 -460)"><g><path d="M417.3,527.8a.758.758,0,0,1,.2.4v5.3a.632.632,0,0,1-.7.7h-7.3a8.632,8.632,0,0,1-4.7-1.4,9.537,9.537,0,0,1-3.3-3.6l-4.7,5h-4.3a25.256,25.256,0,0,1-11.1-2.7,17.962,17.962,0,0,1-7.5-6.9,20.617,20.617,0,0,1,0-20.4,19.246,19.246,0,0,1,7.5-6.9,24.994,24.994,0,0,1,22.2,0,17.962,17.962,0,0,1,7.5,6.9,18.944,18.944,0,0,1,2.7,10.2v13.1h3A1.069,1.069,0,0,1,417.3,527.8Zm-32.5-36-7.5-7.5,7.5-7.5,7.5,7.5ZM401,527.6a7.8,7.8,0,0,1-.3-2.2V514.5a19.614,19.614,0,0,0-1.4-7.7,10.328,10.328,0,0,0-3.3-4.3,7.481,7.481,0,0,0-3.3-1.1q-3.15.15-5.7,3.6c-1.6,2.3-2.4,5.5-2.4,9.5,0,4.1.8,7.2,2.4,9.5s3.5,3.5,5.7,3.6H401Zm-.4-35.8-7.5-7.5,7.5-7.5,7.5,7.5Z" /><path d="M420.5,538l7.5,7.5-7.5,7.5-7.5-7.5Zm25-10.2a.758.758,0,0,1,.2.4v5.3a.632.632,0,0,1-.7.7h-9.3a8.632,8.632,0,0,1-4.7-1.4,9.537,9.537,0,0,1-3.3-3.6l-4.7,5h-6.2a.632.632,0,0,1-.7-.7v-5.3a.707.707,0,0,1,.6-.6H427a7.8,7.8,0,0,1-.3-2.2V504.8l13.2-7v29.8h5A.845.845,0,0,1,445.5,527.8ZM436.2,538l7.5,7.5-7.5,7.5-7.5-7.5Z" /><path d="M499.6,527.8a.758.758,0,0,1,.2.4v5.3a.632.632,0,0,1-.7.7h-7.3a10.107,10.107,0,0,1-4.2-1.1,8.01,8.01,0,0,1-3.8-3.9l-4.8,5h-4.2a26.447,26.447,0,0,1-8.8-1.7,20.457,20.457,0,0,1-7.2-4.5c-1.9,4.1-5.8,6.2-11.8,6.2h-2a.632.632,0,0,1-.7-.7v-5.3a.707.707,0,0,1,.6-.6h2a9.374,9.374,0,0,0,3.9-.7,3.7,3.7,0,0,0,2.2-2.5,20.428,20.428,0,0,0,.4-5.5v-4.5a18.944,18.944,0,0,1,2.7-10.2,19.246,19.246,0,0,1,7.5-6.9,24.994,24.994,0,0,1,22.2,0,17.962,17.962,0,0,1,7.5,6.9,18.944,18.944,0,0,1,2.7,10.2v13.1h3A3.335,3.335,0,0,1,499.6,527.8Zm-16.4-.2a7.8,7.8,0,0,1-.3-2.2V514.5a19.614,19.614,0,0,0-1.4-7.7,10.328,10.328,0,0,0-3.3-4.3,7.481,7.481,0,0,0-3.3-1.1q-3.15.15-5.7,3.6c-1.6,2.3-2.4,5.5-2.4,9.5,0,4.1.8,7.2,2.4,9.5s3.5,3.5,5.7,3.6h8.3Z" /><path d="M522.3,482.2v52H518a8.632,8.632,0,0,1-4.7-1.4,9.537,9.537,0,0,1-3.3-3.6l-4.7,5h-6.2a.632.632,0,0,1-.7-.7v-5.3a.707.707,0,0,1,.6-.6h10.3a7.8,7.8,0,0,1-.3-2.2V489.2Z" /><path d="M550.9,527.8a.758.758,0,0,1,.2.4v5.3a.632.632,0,0,1-.7.7H532.2v-45l13.2-7v45.4h5A.764.764,0,0,1,550.9,527.8Z" /><path d="M602.5,527.8a.758.758,0,0,1,.2.4v5.3a.632.632,0,0,1-.7.7H550.4a.632.632,0,0,1-.7-.7v-5.3a.707.707,0,0,1,.6-.6h12.2a20.261,20.261,0,0,1-2.1-23.2,19.246,19.246,0,0,1,7.5-6.9,25.256,25.256,0,0,1,11.1-2.7,24.873,24.873,0,0,1,12.5,3.6,17.715,17.715,0,0,1,7.8,9.5l-12.2,6.7c0-4.1-.8-7.2-2.4-9.5s-3.5-3.5-5.7-3.6q-3.3.15-5.7,3.6c-1.6,2.3-2.4,5.5-2.4,9.5a19.614,19.614,0,0,0,1.4,7.7,10.328,10.328,0,0,0,3.3,4.3,7.481,7.481,0,0,0,3.3,1.1h22.9C602.2,527.6,602.4,527.7,602.5,527.8Z" /><path d="M625.2,482.2v52h-4.3a8.632,8.632,0,0,1-4.7-1.4,9.536,9.536,0,0,1-3.3-3.6l-4.7,5H602a.632.632,0,0,1-.7-.7v-5.3a.707.707,0,0,1,.6-.6h10.3a7.8,7.8,0,0,1-.3-2.2V489.2Z" /><path d="M635.2,489.2l13.2-7v52H635.2Z" /><path d="M698,527.8a.758.758,0,0,1,.2.4v5.3a.632.632,0,0,1-.7.7h-5.2a19.03,19.03,0,0,1-2.2,6.3,16.323,16.323,0,0,1-5.3,5.9,22.694,22.694,0,0,1-7.9,3.6l-5.8-6q3.15-.15,5.7-3.6c1.6-2.3,2.4-5.5,2.4-9.5V504.7l13.2-7v29.8h5A1.628,1.628,0,0,1,698,527.8Z" /><path d="M701.1,538l7.5,7.5-7.5,7.5-7.5-7.5Zm25.1-10.2a.758.758,0,0,1,.2.4v5.3a.632.632,0,0,1-.7.7h-9.3a8.632,8.632,0,0,1-4.7-1.4,9.536,9.536,0,0,1-3.3-3.6l-4.7,5h-6.2a.632.632,0,0,1-.7-.7v-5.3a.707.707,0,0,1,.6-.6h10.3a7.8,7.8,0,0,1-.3-2.2V504.8l13.2-7v29.8h5A1.072,1.072,0,0,1,726.2,527.8ZM716.9,538l7.5,7.5-7.5,7.5-7.5-7.5Z" /><path d="M803.1,527.8a.758.758,0,0,1,.2.4v5.3a.632.632,0,0,1-.7.7h-8.1l-2.2-2.3a17.386,17.386,0,0,1-9.5,2.3H772.5l-2.9-3.1c-2.6,2.1-6.1,3.1-10.5,3.1H748.9l-2.9-3.1c-2.6,2.1-6.1,3.1-10.5,3.1h-9.7a.632.632,0,0,1-.7-.7v-5.3a.707.707,0,0,1,.6-.6h4.2a9.7,9.7,0,0,0,4.8-.9,4.13,4.13,0,0,0,1.9-2.7,28.033,28.033,0,0,0,.4-6V504.8l13.2-7v22.9a14.194,14.194,0,0,1-1.6,7h4.9a9.7,9.7,0,0,0,4.8-.9,4.13,4.13,0,0,0,1.9-2.7,28.033,28.033,0,0,0,.4-6V504.9l13.2-7v22.9a14.194,14.194,0,0,1-1.6,7h5a9.7,9.7,0,0,0,4.8-.9,4.13,4.13,0,0,0,1.9-2.7,28.033,28.033,0,0,0,.4-6V505l13.2-7v22.9a14.194,14.194,0,0,1-1.6,7h6.5C802.8,527.6,802.9,527.7,803.1,527.8Z" /><path d="M806.2,538l7.5,7.5-7.5,7.5-7.5-7.5Zm25-10.2a.758.758,0,0,1,.2.4v5.3a.632.632,0,0,1-.7.7h-9.3a8.632,8.632,0,0,1-4.7-1.4,9.536,9.536,0,0,1-3.3-3.6l-4.7,5h-6.2a.632.632,0,0,1-.7-.7v-5.3a.707.707,0,0,1,.6-.6h10.3a7.8,7.8,0,0,1-.3-2.2V504.8l13.2-7v29.8h5C831,527.6,831.1,527.7,831.2,527.8ZM821.9,538l7.5,7.5-7.5,7.5-7.5-7.5Z" /><path d="M834.8,496.4l-7.7-7.5,7.7-7.7,7.5,7.7Zm24.7,31.4a.758.758,0,0,1,.2.4v5.3a.632.632,0,0,1-.7.7h-9.3a8.632,8.632,0,0,1-4.7-1.4,9.536,9.536,0,0,1-3.3-3.6l-4.7,5h-6.3a.632.632,0,0,1-.7-.7v-5.3a.707.707,0,0,1,.6-.6H841a7.8,7.8,0,0,1-.3-2.2V504.8l13.2-7v29.8h5A.845.845,0,0,1,859.5,527.8Zm-8.9-31.4-7.7-7.5,7.7-7.7,7.5,7.7Z" /><path d="M882.3,482.2v52H878a8.632,8.632,0,0,1-4.7-1.4,9.536,9.536,0,0,1-3.3-3.6l-4.7,5h-6.2a.632.632,0,0,1-.7-.7v-5.3a.707.707,0,0,1,.6-.6h10.3a7.8,7.8,0,0,1-.3-2.2V489.2Z" /><path d="M892.3,489.2l13.2-7v52H892.3Z" /></g><g><path d="M410.7,611H402l-.5-1.3-2.8-7H379.6l-.3.8-3.1,7.6h-4.9l1.1-2.8L387.9,570h6.7l.5,1.3Zm-21.4-32.6-7.9,19.7H397Z" /><path d="M450.7,606.5l-1.5,1.8-2.1,2.4-.3.3H421.4V569.9h8v36.6Z" /><path d="M522.2,569.8l-1.5,4.5H507.3V611h-8V574.3H486l-1.5-4.5Z" /><path d="M561.7,611H553l-.5-1.3-2.8-7H530.6l-.3.8-3.1,7.6h-4.9l1.1-2.8L538.9,570h6.7l.5,1.3Zm-21.5-32.6-7.9,19.7H548Z" /><path d="M598.7,569.7l-13.7,22V611h-8l.1-16.4-15.5-24.9h9.6L581.8,587l10.8-17.3Z" /><path d="M637.3,600.8c0,8.3-8.7,11.2-16.1,11.2-8.3,0-14-3.7-15.6-10.2l-.3-1.1,5.9-1.2.2,1c1,4.6,4.7,6.9,10.8,6.9,3.7,0,7.7-2.2,7.7-6.2,0-3.2-3.4-4.6-9.9-7l-1.6-.6c-5.9-2.1-13.3-4.8-13.3-12.5,0-4.7,4.7-11.4,15.1-11.4,7,0,12.4,2.7,15.6,7.7l.7,1.1-5.5,2.1-.5-.7c-1.8-2.7-5-6-10.3-6-3.1,0-5.5.9-6.8,2.6a5.47,5.47,0,0,0-1.2,4.2c.6,2.7,3.3,3.8,8.8,5.7.7.2,1.4.5,2.2.8C629.3,589.6,637.3,593.3,637.3,600.8Z" /><path d="M657.6,606.4h22.2l-3.5,4.7H649.7V570h30.9l-4.5,4.5H657.5v10.9h22l-3.6,4.5H657.6Z" /><path d="M699.4,606.4h22.2L718,611H691.4V569.9h30.9l-4.5,4.5H699.2v10.9h22l-3.6,4.5H699.3Z" /><path d="M760.1,599.5h0l7.6,11.6h-9.8l-5.3-8.4a2.234,2.234,0,0,0-1.8-1h-9.5v9.4h-8V570h16.4c9.8,0,18.1,7.2,18.1,15.6v.4A15.262,15.262,0,0,1,760.1,599.5Zm-18.9-1.9h8.4c6.9,0,10-5.8,10-11.6v-.5c0-5.8-3.1-11.6-10-11.6h-8.4Z" /><path d="M808.8,569.9V611h-8.1V569.9Z" /><path d="M858.6,569.9V611h-5.1l-26-28v28H823V569.9h4.1l27.1,29v-29Z" /><path d="M905.5,569.8l-1.5,4.5H890.6V611h-8V574.3H869.2l-1.5-4.5Z" /></g><path d="M347.4,460C161.5,504.7,174.7,585.4,242.2,565c0,0-61.1-7.8,17.9-31.1.1,1.8-.7,106-.7,106l45-23.3-.7-91.3-27.8,3.3,32.1-7.8a38.563,38.563,0,0,0,27.1-24.6C340.6,480.2,347.4,460.2,347.4,460Z" /></g></symbol></svg>
+<header class="top">
+  <div class="wrap"><svg class="tlogo" role="img" aria-label="شعار التيسير العالمية" style="height:38px;width:150px;color:#fff;flex:none"><use href="#tlogo"/></svg><small>مقترح قسم الذكاء الاصطناعي<br>والتحول الرقمي</small><span class="grow"></span><span id="pos">ابدأ الجولة</span></div>
+  <div class="bar"><i id="bar"></i></div>
+</header>
+
+<style>
+.hero{position:relative;background:var(--dark);color:#FAF7FE;min-height:min(88vh,820px);display:grid;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.hero iframe.live{position:absolute;top:50%;left:50%;width:max(100%,160vh);aspect-ratio:16/9;transform:translate(-50%,-50%);border:0;pointer-events:none}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to left,rgba(26,7,48,.94) 0%,rgba(26,7,48,.75) 34%,rgba(26,7,48,0) 62%)}
+@media(max-width:760px){.hero::after{background:linear-gradient(to top,rgba(26,7,48,.97) 0%,rgba(26,7,48,.85) 42%,rgba(26,7,48,0) 70%)}}
+.hero .txt{position:relative;z-index:1;align-self:end;padding:40px 20px 48px;max-width:1240px;width:100%;margin:0 auto;pointer-events:none}
+.hero .txt>*{pointer-events:auto}
+.hero .by{color:var(--gold);font-weight:700;font-size:15px;margin-bottom:12px}
+.hero h1{font-size:clamp(36px,6vw,64px);max-width:13ch;text-shadow:0 2px 24px #14031f}
+.hero p.lead{font-size:clamp(17px,2vw,21px);color:#E4D7F7;max-width:40ch;margin:16px 0 24px;text-shadow:0 1px 12px #14031f}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero .hint{margin-top:18px;font-size:13px;color:#C9B8E6}
+.hero .fb{position:absolute;inset:0;display:grid;place-items:center;color:#C9B8E6;font-size:14px}
+</style>
+<section class="hero" id="top">
+  <canvas id="hero3d" aria-label="مشهد ثلاثي الأبعاد للكعبة المشرفة والمعتمرين يطوفون حولها"></canvas>
+  <div class="txt">
+    <div class="by">مقترح مقدَّم من محمود شهاب · ديسمبر 2026</div>
+    <h1>عصر جديد للتيسير العالمية</h1>
+    <p class="lead">من ردود واتساب يدوية إلى حجز ذكي يعمل 24 ساعة، يرد في ثوانٍ، ويتابع كل عميل حتى يحجز.</p>
+    <div class="acts"><a class="btn" href="#s1">ابدأ الجولة: 8 خطوات</a><a class="btn ghost" href="#s8">اذهب للمقترح مباشرة</a></div>
+    <div class="hint" id="heroHint">اسحب المشهد يمينًا ويسارًا للدوران · مجسم توضيحي</div>
+  </div>
+</section>
+
+<style>
+.steps{background:var(--tint);border-bottom:1px solid var(--line)}
+.steps .scroll{display:flex;gap:8px;padding:12px 20px;max-width:1240px;margin:0 auto;scroll-snap-type:x mandatory}
+.steps a{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px}
+.steps a span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--tint);font-size:12px;font-weight:800}
+.steps a.on{border-color:var(--pri);color:var(--pri);font-weight:700}.steps a.done span{background:var(--pri);color:#fff}
+@media(min-width:900px){.steps{position:sticky;top:64px;z-index:10}}
+</style>
+<style>
+.sum{background:var(--bg);padding:40px 0 8px}.sum .g3 .card{border-top:5px solid var(--pri)}.sum small{display:block;color:var(--pri);font-weight:700;margin-bottom:6px}
+.g2.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+</style>
+<section class="sum" aria-label="الخلاصة">
+<div class="wrap">
+  <div class="g3">
+    <div class="card"><small>ما لاحظناه</small><h3>السعر يُطلب يدويًا على واتساب</h3><p>أكثر من 220 ألف متابع، لكن كل استفسار ينتظر موظفًا، ومن ينتظر يقارن في مكان آخر.</p></div>
+    <div class="card"><small>ما نقترحه</small><h3>مساعد ذكي يرد ويسعّر ويتابع</h3><p>يعمل 24 ساعة على واتساب، ويديره قسم مسؤول عن النتيجة أمام الإدارة.</p></div>
+    <div class="card"><small>ما نطلبه</small><h3>تأسيس القسم، والبداية بمرحلة تجريبية</h3><p>بمؤشرات يُتفق عليها من البداية، والقرار بعدها للإدارة.</p></div>
+  </div>
+</div>
+</section>
+<nav class="steps" aria-label="خطوات الجولة"><div class="scroll" id="chips"></div></nav>
+
+<style>
+.step{padding:72px 0;border-bottom:1px solid var(--line)}
+.tlogo{display:block;max-width:100%}
+.co dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 24px}.co dt{font-size:13px;color:var(--soft)}.co dd{margin:0;font-weight:700;overflow-wrap:anywhere;text-align:right}
+.step .k{color:var(--pri);font-weight:700;font-size:15px;margin-bottom:10px}
+.step h2{max-width:22ch;margin-bottom:14px}.step .intro{color:var(--soft);font-size:18px;max-width:62ch;margin-bottom:32px}
+.g2,.g3,.g4{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.card h3{margin-bottom:8px}.card p{color:var(--soft)}
+.big{font-size:clamp(34px,5vw,52px);font-weight:800;color:var(--pri);line-height:1.05}
+.nx{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:36px}
+.nx .btn.ghost{color:var(--pri)}
+ul.l{margin:0;padding:0 20px 0 0;color:var(--soft)}ul.l li{margin:6px 0}
+</style>
+<main id="main">
+<style>
+.meter{display:grid;gap:10px}.meter div{display:grid;grid-template-columns:9em 1fr 3em;gap:10px;align-items:center;font-size:15px}
+.meter s{display:block;height:12px;border-radius:6px;background:var(--tint);text-decoration:none;overflow:hidden}.meter s i{display:block;height:100%;background:var(--pri);border-radius:6px}
+.meter s i.w{background:#D9534F}
+</style>
+<style>
+.gold{background:var(--gold);color:var(--dark)}.gold .k{color:var(--dark)}.gold .intro{color:#3A2A10}
+.gold .card{background:#FFF8E4;border-color:#C9A033}.gold .card p{color:#4A3A20}.gold .card h3{color:var(--dark)}.gold .btn{background:var(--dark);color:#FAF7FE}.gold .btn.ghost{background:transparent;color:var(--dark)}
+.gold h2{max-width:24ch;font-size:clamp(30px,4.6vw,52px)}
+</style>
+<section class="step" id="s1" data-t="ما رأيناه">
+<div class="wrap">
+  <div class="k" data-k="قراءة من الخارج"></div>
+  <h2>جمهور كبير وسوق ضخم، والتحويل إلى حجوزات أقل من الممكن</h2>
+  <p class="intro">هذه قراءة من الخارج، من مصادر منشورة فقط. الأساس قوي: ترخيص رسمي، وجمهور كبير، وموقع يقبل الدفع. الفرصة في ما بين المتابعة والحجز.</p>
+  <div class="g4">
+    <div class="card"><div class="big" data-n="179" data-suf="K">179K</div><h3>متابع على فيسبوك</h3><p>5 إلى 55 تفاعلًا للمنشور، وصفر تقييمات للصفحة.</p></div>
+    <div class="card"><div class="big" data-n="41.8" data-dec="1" data-suf="K">41.8K</div><h3>متابع على إنستجرام</h3><p>972 منشورًا، وعروض تقسيط ورمضان.</p></div>
+    <div class="card"><div class="big"><span data-n="48">48</span><span style="font-size:.5em"> / 100</span></div><h3>أداء الموقع على الجوال</h3><p>الصفحة تظهر بعد 3.7 ثانية، والمطلوب 2.5 أو أقل.</p></div>
+    <div class="card"><div class="big" data-n="15.2" data-dec="1" data-suf="M">15.2M</div><h3>معتمر في ربع واحد</h3><p>الربع الأول 2025، و60% من معتمري الداخل مع العائلة.</p></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>والمنافسة رقمية</h3><p>نُسك تبيع السكن مباشرة، ووجو والمسافر وBooking وHalalBooking تعرض السعر والتقييم والمسافة من الحرم في ثوانٍ. العميل يقارن قبل أن يسأل.</p></div>
+  <p class="src" style="margin-top:14px">المصادر: صفحات الشركة، وPageSpeed Insights، والهيئة العامة للإحصاء عبر صحيفة الوطن، وumrah.nusuk.sa، 14 ديسمبر 2026</p>
+</div>
+</section>
+<style>
+.jr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:24px}
+.jr div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:15px;position:relative}
+.jr b{display:block;color:var(--pri);font-size:13px}.jr div.leak{border-color:#D9534F}.jr div.leak b{color:#D9534F}
+</style>
+<section class="step" id="s2" data-t="أين يضيع العميل">
+<div class="wrap">
+  <div class="k" data-k="التحديات"></div>
+  <h2>أين يضيع العميل اليوم</h2>
+  <p class="intro">تابع رحلة العميل من الإعلان حتى الحجز. المحطات باللون الأحمر هي التي يخرج منها العميل غالبًا إلى منافس.</p>
+  <div class="jrbar"><button type="button" id="jrPlay">▶ شغّل رحلة العميل</button><span class="src">ثم اضغط على أي محطة حمراء لترى سببها</span></div>
+  <div class="jr" id="jr">
+    <div><b>1</b>يرى إعلانًا أو منشورًا</div>
+    <div class="leak" data-c="3" tabindex="0" role="button"><b>2 · تسرّب</b>يدخل الموقع فلا يجد سعرًا ولا مسافة</div>
+    <div><b>3</b>يرسل استفسارًا على واتساب</div>
+    <div class="leak" data-c="1" tabindex="0" role="button"><b>4 · تسرّب</b>ينتظر الرد، خاصة ليلًا وفي المواسم</div>
+    <div><b>5</b>يقارن على تطبيق آخر</div>
+    <div class="leak" data-c="2" tabindex="0" role="button"><b>6 · تسرّب</b>يحجز هناك، أو يحجز ولا يُتابَع بعد إقامته</div>
+  </div>
+  <div class="g2 two" id="jrCards">
+    <div class="card"><h3>1. الاستفسار على واتساب</h3><p>كل الأسعار تُطلب يدويًا ولا يوجد شات، فيتأخر الرد في المواسم وبالليل. زمن الرد الفعلي يُقاس باختبار العميل السري.</p></div>
+    <div class="card"><h3>2. ما بعد الإقامة</h3><p>صفر تقييمات على فيسبوك، ولا تقييمات ظاهرة على الموقع، ولا متابعة للعميل لعمرته القادمة.</p></div>
+    <div class="card"><h3>3. المقارنة على الموقع</h3><p>قائمة الفنادق بلا أسعار ولا نجوم ولا مسافة بالمتر، فيقارن العميل على Booking ويحجز هناك.</p></div>
+    <div class="card"><h3>4. هوية غير موحّدة</h3><p>ثلاث كتابات للاسم، ورقمان مختلفان للتواصل، وبريد على نطاق يفتح علامة تجارية أخرى.</p></div>
+  </div>
+</div>
+</section>
+<style>.band{padding:64px 0}</style>
+<section class="gold band">
+<div class="wrap">
+  <div class="k">الفرصة</div>
+  <h2>كل عميل يسأل، يحصل على السعر في ثوانٍ، في أي ساعة، ولا يُنسى بعدها</h2>
+  <p class="intro" style="margin-top:14px">الذكاء الاصطناعي لا يستبدل فريق الحجوزات. يرد ويتابع ويرتّب البيانات، ويترك للفريق الحالات التي تحتاج إنسانًا. ولكي يستمر، يحتاج قسمًا مسؤولًا عنه.</p>
+    <div class="g4">
+    <div class="card"><h3>رد فوري في أي ساعة</h3><p>العميل يحصل على السعر والخيارات وهو ما زال مهتمًا، ليلًا وفي المواسم.</p></div>
+    <div class="card"><h3>لا عميل يُنسى</h3><p>من سأل ولم يحجز تصله متابعة، ومن أقام يُطلب تقييمه ويُدعى لعمرته القادمة.</p></div>
+    <div class="card"><h3>فريق متفرغ للمهم</h3><p>الأسئلة المتكررة يتولاها المساعد، والموظفون للحالات التي تحتاج إنسانًا.</p></div>
+    <div class="card"><h3>قرارات بالأرقام</h3><p>من أين يأتي العميل، وأي فندق يُطلب، وأين يضيع الحجز، في لوحة واحدة.</p></div>
+  </div>
+</div>
+</section>
+<section class="step" id="s3" data-t="جرّب المساعد">
+<div class="wrap">
+  <div class="k" data-k="عرض حي"></div>
+  <h2>جرّبوه الآن: مساعد التيسير الذكي على واتساب</h2>
+  <p class="intro">اكتب طلبك كما يكتبه أي معتمر، وتابع الخطوات الأربع.</p>
+  <div class="g4" style="margin-bottom:16px">
+    <div class="card"><div class="big" style="font-size:34px">1</div><h3>اطلب فندقًا</h3><p>مثال: «أبي فندق قريب من الحرم لـ 4 أشخاص 3 ليالي»</p></div>
+    <div class="card"><div class="big" style="font-size:34px">2</div><h3>اختر وادفع</h3><p>3 خيارات بالسعر الإجمالي، ثم رابط دفع.</p></div>
+    <div class="card"><div class="big" style="font-size:34px">3</div><h3>متابعة بعد 24 ساعة</h3><p>اضغط زر المتابعة لترى الرسالة التلقائية لمن لم يحجز.</p></div>
+    <div class="card"><div class="big" style="font-size:34px">4</div><h3>تحويل لموظف</h3><p>مع ملخص الطلب، فلا يكرر العميل كلامه.</p></div>
+  </div>
+  <div class="frame"><div class="fh"><b>نموذج تجريبي، غير متصل بواتساب حقيقي، والأسعار تجريبية</b><a href="demo.html" target="_blank" rel="noopener">افتح بالحجم الكامل</a></div><iframe src="demo-embed.html" title="نموذج مساعد واتساب الذكي" loading="lazy" style="height:780px"></iframe></div>
+</div>
+</section>
+<style>
+.map3d{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.map3d{grid-template-columns:1fr}}
+.stage{position:relative;background:var(--dark);border-radius:18px;overflow:hidden;min-height:440px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.stage .lbl{position:absolute;bottom:12px;right:14px;font-size:13px;color:#C9B8E6}
+.ctl label{display:block;font-weight:700;margin-bottom:6px}
+.ctl input[type=range]{width:100%;height:44px;accent-color:var(--pri)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.res{display:grid;gap:8px;max-height:260px;overflow:auto}
+.res div{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--tint);font-size:15px}
+</style>
+<style>
+.frame{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.frame iframe{display:block;width:100%;border:0;background:#fff}
+.frame .fh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;padding:10px 16px;background:var(--tint);color:var(--ink);font-size:14px}
+</style>
+<section class="step" id="s4" data-t="الموقع الجديد">
+<div class="wrap">
+  <div class="k" data-k="تجربة البحث والموقع"></div>
+  <h2>العميل يختار فندقه بالمسافة من الحرم، بالمتر</h2>
+  <p class="intro">أول سؤال لدى المعتمر: كم يبعد الفندق عن الحرم؟ هكذا يمكن أن يراه على موقع التيسير: الحرم في المنتصف، والفنادق حوله. حرّك المسافة واختر الفئة.</p>
+  <div class="map3d">
+    <div class="stage"><canvas id="map3d" aria-label="خريطة ثلاثية الأبعاد لفنادق حول الحرم بحسب المسافة"></canvas><span class="lbl" id="mapLbl">اسحب للدوران، واضغط على أي فندق · بيانات تجريبية</span></div>
+    <div class="card ctl">
+      <label for="dist">أقصى مسافة من الحرم: <span id="distV">500</span> م</label>
+      <input type="range" id="dist" min="100" max="1500" step="50" value="500">
+      <label>الفئة</label>
+      <div class="chips" id="stars"><button aria-pressed="true" data-s="0">الكل</button><button aria-pressed="false" data-s="3">3 نجوم</button><button aria-pressed="false" data-s="4">4 نجوم</button><button aria-pressed="false" data-s="5">5 نجوم</button></div>
+      <p style="font-weight:700;margin-bottom:8px"><span id="cnt">0</span> فندقًا مطابقًا</p>
+      <div class="res" id="res"></div>
+      <p class="src" style="margin-top:10px">أسماء وأسعار تجريبية. على الموقع الحقيقي تأتي من نظام الحجز.</p>
+    </div>
+  </div>
+
+  <h2 style="margin-top:64px">ومن موقع يحجز، إلى موقع يُقنع</h2>
+  <p class="intro">تصميم مقترح للصفحة الرئيسية بهوية التيسير نفسها: بحث بالمسافة من الحرم، والسعر والمسافة وشرط الإلغاء على كل فندق، والمساعد الذكي في الصفحة.</p>
+  <div class="g2" style="margin-bottom:16px">
+    <div class="card"><h3>اليوم</h3><ul class="l"><li>العنوان الرئيسي اسم الشركة فقط</li><li>لا أسعار ولا مسافات في قائمة الفنادق</li><li>لا تقييمات، وسياسة إلغاء غير واضحة</li><li>الأداء على الجوال 48 من 100</li></ul></div>
+    <div class="card" style="border-color:var(--pri)"><h3 style="color:var(--pri)">المقترح</h3><ul class="l"><li>عنوان بكلمات البحث: فنادق قريبة من الحرم</li><li>فلتر المسافة من الحرم بالمتر</li><li>السعر والمسافة وشرط الإلغاء على كل فندق</li><li>المساعد الذكي وآراء النزلاء في الصفحة</li></ul></div>
+  </div>
+  <div class="frame"><div class="fh"><b>معاينة التصميم المقترح</b><a href="design.html" target="_blank" rel="noopener">افتح بالحجم الكامل</a></div><iframe src="design.html" title="التصميم المقترح للصفحة الرئيسية" loading="lazy" style="height:720px"></iframe></div>
+  <p class="src" style="margin-top:10px">الأسعار والمسافات في التصميم أماكن فارغة تُملأ من نظام الحجز.</p>
+</div>
+</section>
+<style>
+.sol{display:grid;gap:10px}
+.sol b.n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--tint);color:var(--pri)}
+.sol span{color:var(--soft);font-size:15px}.sol em{font-style:normal;font-size:14px;color:var(--pri);font-weight:700}
+</style>
+<section class="step" id="s5" data-t="الحلول">
+<div class="wrap">
+  <div class="k" data-k="حلول مصممة للتيسير"></div>
+  <h2>سبعة حلول، مرتّبة حسب الأثر</h2>
+  <p class="intro">أول ثلاثة حلول تقوم على ربط واحد بواتساب الرسمي، فبناء واحد يغطيها كلها. لذلك هي البداية. اضغط على أي حل لترى ماذا يفعل وكيف نقيسه.</p>
+  <div class="sol" id="sol"></div>
+</div>
+</section>
+<style>
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px;background:var(--tint);padding:6px;border-radius:999px;margin-bottom:18px}
+.seg button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--pri);color:#fff}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.calc div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.calc span{display:block;font-size:13px;color:var(--soft)}.calc b{font-size:24px}
+.calc div.res2{background:var(--pri);border-color:var(--pri);color:#fff}.calc div.res2 span{color:#E4D7F7}
+table{border-collapse:collapse;width:100%}td,th{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right}th{font-size:14px;color:var(--soft)}tr.t td{font-weight:800;background:var(--tint)}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+<section class="step" id="s6" data-t="الأثر والتكلفة">
+<div class="wrap">
+  <div class="k" data-k="الأثر والتكلفة"></div>
+  <h2>تكلفة التشغيل يغطيها ربح <span id="be">4</span> حجوزات إضافية في الشهر</h2>
+  <p class="intro">اختر سيناريو لترى الحساب خطوة بخطوة. كل الأرقام افتراضية للتوضيح فقط، وليست وعدًا، وتُثبَّت بأرقام الشركة الحقيقية خلال التجربة.</p>
+  <div class="seg" id="seg"><button data-i="0" aria-pressed="false">متحفظ</button><button data-i="1" aria-pressed="true">متوسط</button><button data-i="2" aria-pressed="false">متفائل</button></div>
+  <div class="calc" id="calc"></div>
+  <div class="card" style="margin-top:22px">
+    <h3>تكلفة تشغيل المساعد شهريًا (تقديرية)</h3>
+    <div class="scroll" style="margin-top:8px"><table>
+      <tr><th>البند</th><th>ريال / شهر</th><th>ملاحظة</th></tr>
+      <tr><td>ردود واتساب (15,000 رسالة خدمة)</td><td>561</td><td>أسعار ميتا للسعودية</td></tr>
+      <tr><td>رسائل المتابعة (500)</td><td>108</td><td>رسائل تسويقية</td></tr>
+      <tr><td>إشعارات الحجز (300)</td><td>12</td><td>رسائل خدمية</td></tr>
+      <tr><td>نموذج الذكاء الاصطناعي</td><td>23</td><td>Claude Haiku</td></tr>
+      <tr><td>منصة الربط</td><td>71</td><td>اشتراك شهري</td></tr>
+      <tr class="t"><td>إجمالي التشغيل</td><td>≈ 775</td><td>حسب الاستخدام</td></tr>
+      <tr><td>البناء والإعداد، ومقابل مسؤول القسم</td><td colspan="2">يُتفق عليهما خلال المقابلة</td></tr>
+    </table></div>
+  </div>
+</div>
+</section>
+<style>
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.tl .card{border-top:5px solid var(--pri)}.tl .d{font-weight:800;color:var(--pri);font-size:22px}
+.org{display:grid;gap:12px;margin-bottom:28px}
+.org .head{text-align:center;border-color:var(--pri);border-width:2px}
+.rd{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.rd span{padding:10px 16px;border-radius:999px;background:var(--tint);font-size:15px}.rd span:first-child{background:var(--pri);color:#fff}
+</style>
+<section class="step" id="s7" data-t="القسم وخطة التنفيذ">
+<div class="wrap">
+  <div class="k" data-k="القسم والخطة"></div>
+  <h2>يبدأ بشخص واحد، ويكبر مع النتائج</h2>
+  <p class="intro">في التجربة يغطي مسؤول القسم المجالات الثلاثة وحده. التوظيف يأتي بعد ثبوت الأثر فقط.</p>
+  <h3 style="font-size:24px;margin-bottom:14px">لماذا قسم، لا أداة فقط</h3>
+  <div class="g4">
+    <div class="card"><h3>مالك واحد للنتيجة</h3><p>مسؤول عن زمن الرد ونسبة التحويل والتقييمات، بتقرير دوري للإدارة.</p></div>
+    <div class="card"><h3>تحسين مستمر</h3><p>المساعد يتعلّم من الأسئلة الجديدة، والأسعار والفنادق تتحدّث كل يوم.</p></div>
+    <div class="card"><h3>بيانات للقرار</h3><p>من أين يأتي العميل، وأي فندق يُطلب، وأين يضيع الحجز، في لوحة واحدة.</p></div>
+    <div class="card"><h3>حوكمة وأمان</h3><p>أسعار من النظام فقط، وتحويل لموظف في الشكاوى، وحماية بيانات العملاء وفق النظام السعودي.</p></div>
+  </div>
+  <h3 style="font-size:24px;margin:36px 0 14px">هيكل القسم</h3>
+  <div class="org">
+    <div class="card head"><h3 style="color:var(--pri)">مدير قسم الذكاء الاصطناعي والتحول الرقمي</h3><p>الاستراتيجية، والبناء، والتقارير للإدارة</p></div>
+    <div class="g3">
+      <div class="card"><h3>الأتمتة</h3><p>واتساب، والمتابعة، والربط مع نظام الحجز</p></div>
+      <div class="card"><h3>المحتوى والإعلام</h3><p>الفيديوهات، والمقالات، والسوشيال</p></div>
+      <div class="card"><h3>الأنظمة والبيانات</h3><p>لوحة المؤشرات، والموقع، وبيانات العملاء</p></div>
+    </div>
+  </div>
+  <h3 style="font-size:24px;margin:36px 0 14px">خطة التنفيذ على ثلاث مراحل</h3>
+  <div class="tl">
+    <div class="card"><div class="d">المرحلة الأولى</div><h3>البداية</h3><ul class="l"><li>ربط واتساب الرسمي</li><li>تشغيل المساعد الذكي</li><li>قياس الوضع الحالي</li></ul></div>
+    <div class="card"><div class="d">المرحلة الثانية</div><h3>البيع</h3><ul class="l"><li>المتابعة التلقائية</li><li>جمع التقييمات</li><li>إصلاحات سريعة للموقع</li></ul></div>
+    <div class="card"><div class="d">المرحلة الثالثة</div><h3>النمو</h3><ul class="l"><li>محتوى SEO وفيديوهات</li><li>لوحة المؤشرات</li><li>تقرير النتائج للإدارة</li></ul></div>
+  </div>
+  <div class="rd"><span>1 · مرحلة تجريبية</span><span>2 · الموقع والبحث</span><span>3 · البيانات والتسعير</span><span>4 · التوسع لأسواق الخارج</span></div>
+  <p class="src" style="margin-top:10px">لا ننتقل لمرحلة إلا بعد موافقة الإدارة على نتائج ما قبلها.</p>
+</div>
+</section>
+<style>
+.dark2{background:var(--dark);color:#FAF7FE}.dark2 .k{color:var(--gold)}.dark2 .intro{color:#C9B8E6}
+.dark2 .card{background:#3A1460;border-color:#4E2380}.dark2 .card p,.dark2 ul.l{color:#DCCDF3}.dark2 .card h3{color:#FAF7FE}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.skills span{padding:8px 14px;border-radius:999px;background:#3A1460;border:1px solid #4E2380;font-size:14px;color:#F1EAFB}
+.prop{display:grid;gap:10px;margin:26px 0}.prop div{display:flex;gap:12px;align-items:center;font-size:19px}.prop b{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--dark)}
+.contact{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:30px}
+.links a{display:block;padding:16px;border-radius:14px;background:#3A1460;color:#FAF7FE;text-decoration:none;border:1px solid #4E2380}.links a span{display:block;font-size:13px;color:#C9B8E6}
+</style>
+<section class="step dark2" id="s8" data-t="المقترح">
+<div class="wrap">
+  <div class="k" data-k="لماذا محمود شهاب، والمقترح"></div>
+  <h2>من أنا: محمود شهاب</h2>
+  <p class="intro">مدير قسم الذكاء الاصطناعي في Petra Concrete. وما رأيتموه في هذه الجولة بنيته لكم قبل أن يُطلب مني: دراسة، وتصميم مقترح، وخريطة فنادق، ونموذج مساعد يعمل الآن.</p>
+  <div class="g2">
+    <div class="card"><h3>ما أفعله الآن</h3><ul class="l"><li>مدير قسم الذكاء الاصطناعي في Petra Concrete، ولها مشاريع في السعودية والإمارات ومصر</li><li>أنظمة متابعة يومية لأكثر من 5 مواقع عمل، منها تحويل مجموعة واتساب إلى نظام مهام</li><li>فيديوهات تدريب بالذكاء الاصطناعي، وتدريب الموظفين</li></ul></div>
+    <div class="card"><h3>خبرة البيع والتشغيل</h3><ul class="l"><li>إدارة قسم مبيعات: عروض أسعار، وتفاوض، وإغلاق عقود</li><li>نائب مدير مكتب مصر في Petra Concrete</li><li>إدخال وتدقيق بيانات بدقة تفوق 99%</li></ul></div>
+  </div>
+  <div class="g2" style="margin-top:16px">
+    <div class="card"><h3>مشاريع وأنظمة بنيتها</h3><ul class="l"><li>نظام متابعة الاستفسارات وعروض الأسعار لقسم التسعير، من الاستلام حتى الإرسال</li><li>تحويل مجموعة واتساب مزدحمة إلى متتبع مهام ومشكلات منظم</li><li>HESABO: خدمة تحوّل رسائل واتساب إلى قيود محاسبية بالذكاء الاصطناعي (قيد التطوير)</li><li>ClubChat: تطبيق محادثة فوري بـ Flutter و Firebase</li></ul></div>
+    <div class="card"><h3>التعليم واللغات</h3><ul class="l"><li>بكالوريوس التربية النوعية، برنامج إعداد معلم الحاسب الآلي (بالإنجليزية)، جامعة كفر الشيخ، 2025</li><li>دورة Flutter و Dart الكاملة</li><li>العربية لغة أم، والإنجليزية بمستوى عمل جيد</li></ul></div>
+  </div>
+  <div class="skills"><span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>هندسة الأوامر</span><span>أتمتة Make و Zapier</span><span>سير عمل واتساب</span><span>فيديو بالذكاء الاصطناعي</span><span>Excel ولوحات المؤشرات</span><span>Python للمستندات</span><span>Flutter و Firebase</span><span>إدارة المبيعات وعروض الأسعار</span><span>تدريب الموظفين</span></div>
+  <h2 style="margin-top:56px;color:var(--gold)">المقترح: تأسيس القسم، والبداية بمرحلة تجريبية</h2>
+  <div class="prop">
+    <div><b>1</b>تأسيس قسم الذكاء الاصطناعي والتحول الرقمي</div>
+    <div><b>2</b>تعيين محمود شهاب مسؤولًا عنه</div>
+    <div><b>3</b>مرحلة تجريبية بمؤشرات متفق عليها من البداية</div>
+    <div><b>4</b>تقرير دوري للإدارة، وقرار مشترك في نهاية المرحلة</div>
+  </div>
+  <p style="font-size:19px;margin-bottom:14px">الخطوة التالية: اجتماع نراجع فيه الأرقام الحقيقية ونتفق على البداية.</p>
+  <div class="contact"><a class="btn" href="https://wa.me/201013360829" target="_blank" rel="noopener">واتساب: <span dir="ltr">&nbsp;+20 101 336 0829</span></a><span>البريد: shekohaha2004@gmail.com</span></div>
+  <div class="links">
+    <a href="https://claude.ai/artifact/KRHcjvcBDmxdjhhJjsm8K7" target="_blank" rel="noopener">العرض التقديمي<span>19 شريحة للاجتماع</span></a>
+    <a href="https://claude.ai/artifact/8KXdWLjCo23hoB81GD1J44" target="_blank" rel="noopener">التقرير الكامل<span>البحث والتحليل ومصادر كل رقم</span></a>
+    <a href="design.html" target="_blank" rel="noopener">التصميم المقترح<span>الصفحة الرئيسية بالحجم الكامل</span></a>
+    <a href="demo.html" target="_blank" rel="noopener">نموذج المساعد<span>تجربة واتساب بالحجم الكامل</span></a>
+  </div>
+  <div class="nx"><button class="btn" id="restart">ارجع لأول الجولة</button></div>
+</div>
+</section>
+</main>
+<section style="padding:56px 0 8px">
+<div class="wrap">
+  <h3 style="font-size:24px;margin-bottom:14px">بيانات الشركة كما وردت في مصادرها</h3>
+  <div class="card co" style="margin-top:16px">
+    <svg class="tlogo" role="img" aria-label="شعار التيسير العالمية" style="height:56px;width:221px;color:var(--pri);margin-bottom:14px"><use href="#tlogo"/></svg>
+    <dl>
+      <div><dt>الاسم المسجل</dt><dd>مؤسسة التيسير العالمية لحجز وحدات الضيافة</dd></div>
+      <div><dt>المقر</dt><dd>مكة المكرمة، المملكة العربية السعودية</dd></div>
+      <div><dt>السجل التجاري</dt><dd>4031307957</dd></div>
+      <div><dt>الرقم الضريبي</dt><dd>312527345500003</dd></div>
+      <div><dt>ترخيص وزارة السياحة</dt><dd>73105196</dd></div>
+      <div><dt>هاتف وواتساب الموقع</dt><dd dir="ltr">+966 59 865 7682</dd></div>
+      <div><dt>واتساب صفحات التواصل</dt><dd dir="ltr">+966 59 626 6796</dd></div>
+      <div><dt>البريد</dt><dd dir="ltr">rsv@altayseerinternational.com</dd></div>
+      <div><dt>طرق الدفع</dt><dd>مدى، Apple Pay، فيزا، ماستركارد</dd></div>
+      <div><dt>الروابط</dt><dd><a href="https://www.altayseerint.com/" target="_blank" rel="noopener">الموقع</a> · <a href="https://www.facebook.com/profile.php?id=61571849722442" target="_blank" rel="noopener">فيسبوك</a> · <a href="https://www.instagram.com/al_tayseer__int/" target="_blank" rel="noopener">إنستجرام</a> · <a href="https://www.tiktok.com/@altayseerr_int" target="_blank" rel="noopener">تيك توك</a></dd></div>
+    </dl>
+  </div>
+  <p class="src" style="margin-top:14px">المصدر: altayseerint.com وصفحات الشركة، 14 ديسمبر 2026. الشعار ملك لمؤسسة التيسير العالمية.</p>
+</div>
+</section>
+
+<style>
+footer{padding:28px 0 40px;font-size:13px;color:var(--soft)}
+</style>
+<footer><div class="wrap"><svg class="tlogo" role="img" aria-label="شعار التيسير العالمية" style="height:40px;width:158px;color:var(--pri);margin-bottom:12px"><use href="#tlogo"/></svg>مقترح مستقل أعدّه محمود شهاب، وليس موقعًا رسميًا لمؤسسة التيسير العالمية. البيانات من مصادر منشورة حتى 14 ديسمبر 2026، والمشاهد ثلاثية الأبعاد توضيحية.</div></footer>
+
+<script>
+{
+/* live background: change LIVE_ID if the channel restarts its stream */
+const LIVE_ID='IsJTAdC3-Jw';
+if(/^https?:$/.test(location.protocol)&&self===top){
+  const hero=document.getElementById('top'),cv=document.getElementById('hero3d'),hint=document.getElementById('heroHint'),old=hint.textContent;
+  const f=document.createElement('iframe');f.className='live';f.title='بث مباشر من المسجد الحرام';f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';f.tabIndex=-1;
+  f.src='https://www.youtube.com/embed/'+LIVE_ID+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&disablekb=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+  window.__live=true;hero.insertBefore(f,cv);cv.style.display='none';hint.textContent='بث مباشر الآن · قناة القرآن الكريم، هيئة الإذاعة والتلفزيون السعودية';
+  f.onload=()=>{try{f.contentWindow.postMessage('{"event":"listening","id":"live","channel":"widget"}','*')}catch(e){}};
+  addEventListener('message',e=>{if(e.source!==f.contentWindow||!window.__live)return;let d;try{d=JSON.parse(e.data)}catch(_){return}
+    if(d.event==='onError'){window.__live=false;f.remove();cv.style.display='';hint.textContent=old;if(window.__startHero)window.__startHero()}});
+}
+const steps=[...document.querySelectorAll('.step')];
+const chips=document.getElementById('chips');
+let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem('tayseer-seen')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('tayseer-seen',JSON.stringify([...seen]))}catch(e){}};
+chips.innerHTML=steps.map((s,i)=>`<a href="#${s.id}" data-id="${s.id}"><span>${i+1}</span>${s.dataset.t}</a>`).join('');
+steps.forEach((s,i)=>{if(i===steps.length-1)return;const n=steps[i+1],p=steps[i-1];const d=document.createElement('div');d.className='nx wrap';d.innerHTML=(p?`<a class="btn ghost" href="#${p.id}">السابق</a>`:'')+`<a class="btn" href="#${n.id}">التالي: ${n.dataset.t}</a>`;s.appendChild(d)});
+steps.forEach((s,i)=>{const k=s.querySelector('.k');if(k)k.textContent=`الخطوة ${i+1} من ${steps.length} · ${k.dataset.k}`});
+const pos=document.getElementById('pos'),bar=document.getElementById('bar');
+function paint(cur){chips.querySelectorAll('a').forEach(a=>{a.classList.toggle('done',seen.has(a.dataset.id));a.classList.toggle('on',a.dataset.id===cur)})}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const i=steps.indexOf(e.target);seen.add(e.target.id);save();pos.textContent=`الخطوة ${i+1} من ${steps.length}`;bar.style.width=((i+1)/steps.length*100)+'%';paint(e.target.id);const c=chips.querySelector(`[data-id="${e.target.id}"]`);if(c&&innerWidth>=900){const sc=chips;sc.scrollLeft+=c.getBoundingClientRect().left-sc.getBoundingClientRect().left-(sc.clientWidth-c.offsetWidth)/2}})},{rootMargin:'-45% 0px -50% 0px'});
+steps.forEach(s=>io.observe(s));paint('');
+document.getElementById('restart').onclick=()=>document.getElementById('s1').scrollIntoView();
+
+const sols=[
+['مساعد واتساب ذكي يرد ويسعّر 24 ساعة','تأخر الرد وضياع العملاء','',1,'يفهم طلب العميل (المدينة والعدد والليالي)، ويعرض 3 فنادق بالسعر الإجمالي، ويرسل رابط الدفع، ويحوّل لموظف عند الحاجة.','زمن أول رد، ونسبة الاستفسارات التي تتحول إلى حجز'],
+['متابعة تلقائية للعروض غير المحجوزة','عميل أخذ السعر واختفى','',1,'بعد 24 ساعة من عرض السعر دون حجز، تصله رسالة متابعة واحدة مهذبة على واتساب.','نسبة من يحجز بعد رسالة المتابعة'],
+['جمع تقييمات النزلاء بعد الإقامة','صفر تقييمات ظاهرة','',1,'بعد المغادرة تصل النزيل رسالة قصيرة تطلب تقييمه، والتقييمات تظهر على الموقع وجوجل.','عدد التقييمات الشهرية ومتوسطها'],
+['محتوى SEO عربي للفنادق حسب المسافة والفئة','الاعتماد على الإعلانات فقط','',0,'صفحات ومقالات عربية تجيب عمّا يبحث عنه المعتمر: فنادق قريبة من الحرم، فنادق للعائلات، وغيرها.','زيارات جوجل للموقع، والحجوزات القادمة منها'],
+['فيديوهات ذكاء اصطناعي للعروض بلهجة خليجية','تفاعل ضعيف','',0,'فيديوهات قصيرة للعروض والمواسم، تُنتَج في ساعات بدل أيام.','معدل التفاعل، والرسائل القادمة من كل فيديو'],
+['لوحة مؤشرات للإدارة','غياب رؤية الأداء','',0,'لوحة واحدة فيها الحجوزات وزمن الرد ومصدر العميل، وتقرير دوري جاهز.','انتظام التقرير الدوري، والساعات الموفّرة في تجميع البيانات'],
+['تحسين صفحات الفنادق والسرعة','المقارنة خارج الموقع','',0,'السعر والمسافة وشرط الإلغاء على كل فندق، وتسريع الموقع على الجوال.','درجة أداء الجوال، وزمن ظهور الصفحة (المطلوب 2.5 ثانية أو أقل)']];
+document.getElementById('sol').innerHTML=sols.map((s,i)=>`<details class="${s[3]?'top3':''}"${i===0?' open':''}><summary><b class="n">${i+1}</b><strong>${s[0]}</strong><span>${s[1]}</span><i aria-hidden="true">+</i></summary><div class="more"><div><small>ماذا يفعل</small>${s[4]}</div><div><small>كيف نقيسه</small>${s[5]}</div></div></details>`).join('');
+
+const sc=[[800,10,25,1500,8],[1500,10,33,2000,10],[3000,15,40,2500,12]];
+const f=n=>Math.round(n).toLocaleString('en-US');
+function calc(i){const[q,l,r,v,m]=sc[i];const b=Math.round(q*l/100*r/100),s=b*v,p=s*m/100;
+const be=Math.ceil(775/(v*m/100));document.getElementById('be').textContent=be;
+document.getElementById('calc').innerHTML=[['استفسارات واتساب شهريًا',f(q)],['تضيع بسبب تأخر الرد',l+'%'],['يستردّها المساعد',r+'%'],['حجوزات إضافية شهريًا',f(b)],['متوسط الحجز',f(v)+' ريال'],['مبيعات إضافية',f(s)+' ريال'],['هامش الربح',m+'%']].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')+`<div><span>تكلفة التشغيل التقديرية</span><b>775 ريال</b></div><div class="res2"><span>الصافي شهريًا بعد التشغيل (افتراضي)</span><b>${f(p-775)} ريال</b></div>`;
+document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.i==i));const cc=document.getElementById('calc');cc.classList.remove('pop');void cc.offsetWidth;cc.classList.add('pop')}
+document.getElementById('seg').onclick=e=>{const x=e.target.closest('button');if(x)calc(+x.dataset.i)};calc(1);
+
+/* journey: play + click a leak to flash its cause */
+const jr=document.getElementById('jr'),jst=[...jr.children],jc=document.getElementById('jrCards').children;
+jst.forEach(d=>{const w=document.createElement('span');w.className='walker';d.style.position='relative';d.appendChild(w)});
+let jt=[];function playJ(){jt.forEach(clearTimeout);jt=[];jr.classList.add('play');jst.forEach(d=>d.classList.remove('on'));
+  jst.forEach((d,i)=>jt.push(setTimeout(()=>{jst.forEach(x=>x.classList.toggle('on',x===d||(x.classList.contains('leak')&&jst.indexOf(x)<i)))},i*850)));
+  jt.push(setTimeout(()=>{jr.classList.remove('play');jst.forEach(x=>x.classList.remove('on'))},jst.length*850+900))}
+document.getElementById('jrPlay').onclick=playJ;
+const flash=d=>{const c=jc[+d.dataset.c-1];if(!c)return;c.scrollIntoView({block:'nearest'});c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')};
+jr.addEventListener('click',e=>{const d=e.target.closest('.leak');if(d)flash(d)});
+jr.addEventListener('keydown',e=>{const d=e.target.closest('.leak');if(d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flash(d)}});
+
+/* reveal on scroll + count-up; skipped entirely when motion is reduced */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+  document.documentElement.classList.add('anim');
+  const els=document.querySelectorAll('.skills span,.sum .card,.step h2,.step .intro,.step .card,.band h2,.band .intro,.jr>div,.sol>details,.frame,.stage,.prop>div,.links a,.rd span,.seg');
+  els.forEach(el=>{el.classList.add('rv');const i=[...el.parentNode.children].indexOf(el);el.style.setProperty('--d',Math.min(i,6)*70+'ms')});
+  const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io2.unobserve(el);el.classList.add('in');
+    setTimeout(()=>{el.classList.remove('rv','in');el.style.removeProperty('--d')},1200)}),{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(el=>io2.observe(el));
+  const cnt=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;cnt.unobserve(el);const n=+el.dataset.n,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'',t0=performance.now();
+    (function tick(now){const k=Math.min(1,(now-t0)/1100),v=n*(1-Math.pow(1-k,3));el.textContent=v.toFixed(dec)+suf;if(k<1)requestAnimationFrame(tick)})(t0)}),{threshold:.6});
+  document.querySelectorAll('[data-n]').forEach(el=>cnt.observe(el));
+  let played=false;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!played){played=true;o.disconnect();setTimeout(playJ,500)}},{threshold:.7}).observe(jr);
+}
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small=innerWidth<700;
+if(!window.THREE){}
+else{
+const T=THREE;
+/* 1 unit = 10 m */
+function tex(w,h,draw,rep){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.anisotropy=8;t.encoding=T.sRGBEncoding;if(rep){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rep[0],rep[1])}return t}
+const GOLD='#c99a2e',GOLD2='#f0cf6a',GOLD3='#7a5a14';
+function squiggles(g,x0,y0,w,h,step){g.strokeStyle=GOLD2;g.lineWidth=Math.max(1.5,h*0.07);g.lineCap='round';
+  for(let x=x0+step*0.3;x<x0+w-step*0.3;x+=step){const a=y0+h*0.25,b=y0+h*0.78,k=(x*7)%5;g.beginPath();g.moveTo(x,b);g.lineTo(x,a+h*0.05*k/5);g.stroke();
+    if(k>1){g.beginPath();g.arc(x+step*0.38,b-h*0.12,step*0.28,Math.PI*0.1,Math.PI*1.05,true);g.stroke()}
+    if(k%2){g.beginPath();g.moveTo(x-step*0.2,b);g.quadraticCurveTo(x+step*0.4,b+h*0.1,x+step*0.75,b-h*0.05);g.stroke()}}}
+function kiswa(isDoor,faceM){return tex(1024,1024,(g,w,h)=>{
+  const Y=m=>h*(1-m/13.1),X=m=>w*(m/faceM);
+  g.fillStyle='#09090b';g.fillRect(0,0,w,h);
+  g.fillStyle='#141418';for(let y=18;y<h;y+=46)for(let x=(y/46%2)*30;x<w;x+=60){g.beginPath();g.ellipse(x,y,14,5,0,0,Math.PI*2);g.fill();g.fillRect(x-1,y-12,2,10)}
+  /* hizam */
+  const t=Y(9.55),b=Y(8.6);g.fillStyle='#0b0907';g.fillRect(0,t,w,b-t);g.fillStyle=GOLD;g.fillRect(0,t,w,7);g.fillRect(0,b-7,w,7);g.fillStyle=GOLD2;g.fillRect(0,t+8,w,2);g.fillRect(0,b-10,w,2);
+  const panels=4;for(let i=0;i<panels;i++){const px=i*w/panels;squiggles(g,px+24,t+12,w/panels-48,b-t-24,13);g.fillStyle=GOLD;g.beginPath();g.arc(px,(t+b)/2,(b-t)*0.42,0,Math.PI*2);g.fill();g.fillStyle='#0b0907';g.beginPath();g.arc(px,(t+b)/2,(b-t)*0.3,0,Math.PI*2);g.fill();g.fillStyle=GOLD2;g.beginPath();g.arc(px,(t+b)/2,(b-t)*0.12,0,Math.PI*2);g.fill()}
+  /* qanadeel under belt */
+  const qn=isDoor?3:4;for(let i=0;i<qn;i++){const cx=w*(i+0.5)/qn+(isDoor?-w*0.12:0);if(isDoor&&cx>X(faceM-4.8))continue;const qt=Y(8.2),qb=Y(6.6),qw=w*0.07;
+    g.fillStyle=GOLD;g.beginPath();g.moveTo(cx,qt);g.quadraticCurveTo(cx+qw,qt+(qb-qt)*0.25,cx+qw*0.7,qb);g.lineTo(cx-qw*0.7,qb);g.quadraticCurveTo(cx-qw,qt+(qb-qt)*0.25,cx,qt);g.fill();
+    g.fillStyle='#0b0907';g.beginPath();g.moveTo(cx,qt+12);g.quadraticCurveTo(cx+qw*0.75,qt+(qb-qt)*0.3,cx+qw*0.5,qb-8);g.lineTo(cx-qw*0.5,qb-8);g.quadraticCurveTo(cx-qw*0.75,qt+(qb-qt)*0.3,cx,qt+12);g.fill();
+    squiggles(g,cx-qw*0.45,qt+(qb-qt)*0.4,qw*0.9,(qb-qt)*0.35,9)}
+  if(isDoor){/* sitara over the door, near the east corner (u=1) */
+    const l=X(faceM-4.4),r=X(faceM-1.2),st=Y(8.0),sb=Y(1.9);g.fillStyle='#0b0907';g.fillRect(l,st,r-l,sb-st);
+    g.strokeStyle=GOLD;g.lineWidth=12;g.strokeRect(l+8,st+8,r-l-16,sb-st-16);g.lineWidth=4;g.strokeStyle=GOLD2;g.strokeRect(l+22,st+22,r-l-44,sb-st-44);
+    g.fillStyle=GOLD;g.beginPath();g.moveTo(l+40,st+(sb-st)*0.5);g.quadraticCurveTo((l+r)/2,st+30,r-40,st+(sb-st)*0.5);g.lineTo(r-40,sb-40);g.lineTo(l+40,sb-40);g.closePath();g.fill();
+    g.fillStyle='#0b0907';g.beginPath();g.moveTo(l+58,st+(sb-st)*0.52);g.quadraticCurveTo((l+r)/2,st+60,r-58,st+(sb-st)*0.52);g.lineTo(r-58,sb-58);g.lineTo(l+58,sb-58);g.closePath();g.fill();
+    for(let k=0;k<5;k++)squiggles(g,l+70,st+(sb-st)*(0.55+k*0.075),r-l-140,(sb-st)*0.055,10);
+    squiggles(g,l+40,st+30,r-l-80,(sb-st)*0.12,11)}
+})}
+function marble(){return tex(512,512,(g,w,h)=>{g.fillStyle='#ecebf0';g.fillRect(0,0,w,h);for(let i=0;i<40;i++){g.strokeStyle=`rgba(150,145,165,${0.05+Math.random()*0.08})`;g.lineWidth=1;g.beginPath();let x=Math.random()*w,y=Math.random()*h;g.moveTo(x,y);for(let k=0;k<6;k++){x+=(Math.random()-0.5)*80;y+=(Math.random()-0.5)*80;g.lineTo(x,y)}g.stroke()}g.strokeStyle='#cfcbd9';g.lineWidth=3;for(let i=0;i<=2;i++){g.beginPath();g.moveTo(i*w/2,0);g.lineTo(i*w/2,h);g.stroke();g.beginPath();g.moveTo(0,i*h/2);g.lineTo(w,i*h/2);g.stroke()}},[48,48])}
+function arches(rows,glow){return tex(512,256*rows,(g,w,h)=>{const rh=h/rows;g.fillStyle='#e6dccb';g.fillRect(0,0,w,h);
+  for(let r=0;r<rows;r++){const y0=r*rh;g.fillStyle='#d2c6b2';g.fillRect(0,y0+rh-14,w,14);g.fillRect(0,y0,w,8);
+    for(let i=0;i<4;i++){const x=i*w/4+18,aw=w/4-36,top=y0+rh*0.22,bot=y0+rh-14;const gr=g.createLinearGradient(0,top,0,bot);gr.addColorStop(0,glow);gr.addColorStop(1,'#5a4630');g.fillStyle=gr;g.beginPath();g.moveTo(x,bot);g.lineTo(x,top+aw*0.5);g.quadraticCurveTo(x+aw/2,top-aw*0.25,x+aw,top+aw*0.5);g.lineTo(x+aw,bot);g.closePath();g.fill()}}},[1,1])}
+function windows(){return tex(256,512,(g,w,h)=>{g.fillStyle='#cdbfa6';g.fillRect(0,0,w,h);for(let y=6;y<h;y+=12)for(let x=6;x<w;x+=14){g.fillStyle=Math.random()<0.55?'#ffe3a6':'#4a3c2e';g.fillRect(x,y,8,7)}},[1,1])}
+function label(txt){const t=tex(256,96,(g,w,h)=>{g.font='bold 44px Almarai, Tahoma, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='rgba(39,7,64,.8)';g.fillRect(40,14,176,68);g.fillStyle='#E0B84A';g.fillText(txt,w/2,h/2+2)});const s=new T.Sprite(new T.SpriteMaterial({map:t,transparent:true,depthTest:false}));s.scale.set(1.1,0.41,1);return s}
+const M={gold:()=>new T.MeshStandardMaterial({color:0xd8ad3c,metalness:0.9,roughness:0.28,emissive:0x2a1d02}),stone:c=>new T.MeshStandardMaterial({color:c,roughness:0.75}),glow:c=>new T.MeshBasicMaterial({color:c})};
+
+function kaaba(scene){
+  const W=1.286,D=1.103,H=1.31,k=new T.Group();
+  const front=new T.MeshStandardMaterial({map:kiswa(true,12.86),roughness:0.88}),fb=new T.MeshStandardMaterial({map:kiswa(false,12.86),roughness:0.88}),sd=new T.MeshStandardMaterial({map:kiswa(false,11.03),roughness:0.88}),top=new T.MeshStandardMaterial({color:0x050506,roughness:1});
+  const box=new T.Mesh(new T.BoxGeometry(W,H,D),[sd,sd,top,top,front,fb]);box.position.y=H/2+0.04;box.castShadow=true;box.receiveShadow=true;k.add(box);
+  const sh=new T.Mesh(new T.BoxGeometry(W+0.07,0.04,D+0.07),M.stone(0xd9d4e0));sh.position.y=0.02;sh.receiveShadow=true;k.add(sh);
+  const gold=M.gold();
+  /* black stone in silver frame at the east corner */
+  const bs=new T.Group();const fr=new T.Mesh(new T.TorusGeometry(0.035,0.012,10,24),new T.MeshStandardMaterial({color:0xd9dde3,metalness:1,roughness:0.25}));fr.scale.set(1,1.3,1);const st=new T.Mesh(new T.SphereGeometry(0.027,12,10),M.stone(0x1a1414));st.scale.set(1,1.3,0.5);bs.add(fr,st);bs.position.set(W/2+0.005,0.19,D/2+0.005);bs.rotation.y=Math.PI/4;k.add(bs);
+  /* meezab: gold spout on the north-west roof edge */
+  const mz=new T.Mesh(new T.BoxGeometry(0.22,0.035,0.05),gold);mz.position.set(-W/2-0.09,H+0.03,0);k.add(mz);
+  /* hijr ismail: low semicircular marble wall facing the north-west wall */
+  const hijr=new T.Mesh(new T.CylinderGeometry(0.62,0.62,0.13,48,1,true,0,Math.PI),new T.MeshStandardMaterial({color:0xf3f1f6,roughness:0.45,side:T.DoubleSide}));hijr.scale.set(1.37,1,0.97);hijr.rotation.y=Math.PI;hijr.position.set(-W/2,0.065,0);hijr.castShadow=true;k.add(hijr);
+  /* maqam ibrahim, in front of the door */
+  const mq=new T.Group();const pb=new T.Mesh(new T.CylinderGeometry(0.09,0.1,0.06,8),M.stone(0x2b2730));pb.position.y=0.03;
+  const cage=new T.Mesh(new T.CylinderGeometry(0.065,0.07,0.16,12,1,true),new T.MeshStandardMaterial({color:0xd8ad3c,metalness:0.9,roughness:0.3,wireframe:true}));cage.position.y=0.14;
+  const glass=new T.Mesh(new T.CylinderGeometry(0.06,0.065,0.16,16),new T.MeshStandardMaterial({color:0xcfe3ff,transparent:true,opacity:0.35,roughness:0.05}));glass.position.y=0.14;
+  const dome=new T.Mesh(new T.SphereGeometry(0.07,16,8,0,Math.PI*2,0,Math.PI/2),gold);dome.position.y=0.22;const fin=new T.Mesh(new T.ConeGeometry(0.012,0.06,8),gold);fin.position.y=0.31;
+  mq.add(pb,cage,glass,dome,fin);mq.position.set(W*0.18,0,D/2+1.0);mq.traverse(o=>o.castShadow=true);k.add(mq);
+  scene.add(k);return k;
+}
+function surroundings(scene){
+  const g=M.gold();
+  /* mataf expansion: three levels of arches */
+  const ring=new T.Mesh(new T.CylinderGeometry(8.6,8.6,2.2,160,1,true),new T.MeshStandardMaterial({map:arches(3,'#ffe6ad'),side:T.DoubleSide,roughness:0.8}));ring.material.map.repeat.set(26,1);ring.position.y=1.1;scene.add(ring);
+  const rim=new T.Mesh(new T.TorusGeometry(8.6,0.06,6,160),M.stone(0xe9e1d2));rim.rotation.x=Math.PI/2;rim.position.y=2.22;scene.add(rim);
+  /* ottoman portico domes on the inner edge */
+  const por=new T.Mesh(new T.CylinderGeometry(7.9,7.9,0.85,160,1,true),new T.MeshStandardMaterial({map:arches(1,'#ffe2a0'),side:T.DoubleSide,roughness:0.8}));por.material.map.repeat.set(40,1);por.position.y=0.425;scene.add(por);
+  const roofp=new T.Mesh(new T.RingGeometry(7.9,8.6,160),M.stone(0xd6ccbb));roofp.rotation.x=-Math.PI/2;roofp.position.y=0.85;scene.add(roofp);
+  const dm=M.stone(0xd8cfbf),dg=new T.SphereGeometry(0.2,14,8,0,Math.PI*2,0,Math.PI/2);for(let i=0;i<60;i++){const a=i/60*Math.PI*2;const d=new T.Mesh(dg,dm);d.position.set(Math.cos(a)*8.25,0.85,Math.sin(a)*8.25);scene.add(d)}
+  /* outer haram building */
+  const out=new T.Mesh(new T.CylinderGeometry(13.5,13.5,3.4,160,1,true),new T.MeshStandardMaterial({map:arches(2,'#ffd999'),side:T.DoubleSide,roughness:0.8}));out.material.map.repeat.set(30,1);out.position.y=1.7;scene.add(out);
+  const ground=new T.Mesh(new T.RingGeometry(8.6,40,96),M.stone(0x2a2233));ground.rotation.x=-Math.PI/2;ground.position.y=-0.01;scene.add(ground);
+  /* minarets */
+  const mm=M.stone(0xeee7da),lamp=M.glow(0xf4fff2);const angs=[0.35,0.62,1.7,1.95,2.9,3.25,3.6,4.3,4.6,5.2,5.45,5.9,6.15];
+  angs.forEach((a,i)=>{const r=14.2+(i%3)*0.6,h=9+(i%4)*0.8,m=new T.Group();
+    const s1=new T.Mesh(new T.CylinderGeometry(0.2,0.3,h*0.55,10),mm);s1.position.y=h*0.275;
+    const s2=new T.Mesh(new T.CylinderGeometry(0.15,0.2,h*0.35,10),mm);s2.position.y=h*0.55+h*0.175;
+    [0.55,0.9].forEach(f=>{const b=new T.Mesh(new T.CylinderGeometry(0.32,0.28,0.12,12),mm);b.position.y=h*f;m.add(b);const l=new T.Mesh(new T.TorusGeometry(0.3,0.03,6,16),lamp);l.rotation.x=Math.PI/2;l.position.y=h*f+0.08;m.add(l)});
+    const c=new T.Mesh(new T.ConeGeometry(0.16,0.9,10),g);c.position.y=h*0.9+0.5;const cr=new T.Mesh(new T.TorusGeometry(0.09,0.02,6,16,Math.PI*1.4),g);cr.position.y=h*0.9+1.1;cr.rotation.z=-0.7;
+    m.add(s1,s2,c,cr);m.position.set(Math.cos(a)*r,0,Math.sin(a)*r);scene.add(m)});
+  /* abraj al-bait clock tower to the south */
+  const tw=new T.Group(),wm=new T.MeshStandardMaterial({map:windows(),roughness:0.7,emissive:0x2a1d0a,emissiveMap:null});
+  const pod=new T.Mesh(new T.BoxGeometry(22,7,12),wm);pod.position.y=3.5;tw.add(pod);
+  [[-7,26],[7,26],[-10,20],[10,20]].forEach(([x,h])=>{const b=new T.Mesh(new T.BoxGeometry(4.5,h,4.5),wm);b.position.set(x,7+h/2,0);tw.add(b)});
+  const sh=new T.Mesh(new T.BoxGeometry(6.5,36,6.5),wm);sh.position.y=7+18;tw.add(sh);
+  const ck=new T.Mesh(new T.BoxGeometry(7,6.5,7),M.stone(0xe4dccb));ck.position.y=46.5;tw.add(ck);
+  const face=tex(256,256,(g2,w,h)=>{g2.fillStyle='#f6fff6';g2.beginPath();g2.arc(128,128,120,0,7);g2.fill();g2.strokeStyle='#1f8a4c';g2.lineWidth=14;g2.stroke();g2.strokeStyle='#123';g2.lineWidth=8;g2.beginPath();g2.moveTo(128,128);g2.lineTo(128,40);g2.moveTo(128,128);g2.lineTo(190,150);g2.stroke()});
+  [[0,0,3.51,0],[0,0,-3.51,Math.PI],[3.51,0,0,Math.PI/2],[-3.51,0,0,-Math.PI/2]].forEach(([x,y,z,r])=>{const f=new T.Mesh(new T.CircleGeometry(2.6,40),new T.MeshBasicMaterial({map:face}));f.position.set(x,46.5,z);f.rotation.y=r;tw.add(f)});
+  const sp=new T.Mesh(new T.CylinderGeometry(0.6,2.6,9,8),M.stone(0xe4dccb));sp.position.y=54.2;tw.add(sp);
+  const cres=new T.Mesh(new T.TorusGeometry(1.1,0.22,8,24,Math.PI*1.5),g);cres.position.y=60;cres.rotation.z=-1.2;tw.add(cres);
+  const gl=new T.Mesh(new T.TorusGeometry(3.6,0.08,6,32),M.glow(0x7dffb0));gl.rotation.x=Math.PI/2;gl.position.y=50;tw.add(gl);
+  tw.position.set(-20,0,-30);tw.rotation.y=0.6;scene.add(tw);
+}
+function people(scene,N){
+  /* crowd in rings: each ring is one instanced mesh that rotates as a whole, so nothing is rebuilt per frame */
+  const K=8,geo=new T.CylinderGeometry(0.012,0.022,0.17,5);geo.translate(0,0.085,0);const hg=new T.SphereGeometry(0.014,5,4);
+  const bm=new T.MeshLambertMaterial({color:0xffffff}),hm=new T.MeshLambertMaterial({color:0xffffff});
+  const cols=[0xf7f5f0,0xf7f5f0,0xf7f5f0,0xece6da,0x1b1a1f,0xdcd3c2],hc=[0x3a2a22,0x4a3426,0xf2efe8,0x1b1a1f];
+  const rings=[],c=new T.Color(),o=new T.Object3D(),per=Math.ceil(N/K);
+  for(let k=0;k<K;k++){const r0=0.95+Math.pow(k/K,1.25)*6.6,r1=0.95+Math.pow((k+1)/K,1.25)*6.6,g=new T.Group();
+    const b=new T.InstancedMesh(geo,bm,per),h=new T.InstancedMesh(hg,hm,per);
+    for(let i=0;i<per;i++){const r=r0+Math.random()*(r1-r0),a=Math.random()*Math.PI*2,x=Math.cos(a)*r,z=Math.sin(a)*r;
+      o.position.set(x,0,z);o.updateMatrix();b.setMatrixAt(i,o.matrix);o.position.set(x,0.185,z);o.updateMatrix();h.setMatrixAt(i,o.matrix);
+      c.setHex(cols[(Math.random()*cols.length)|0]);b.setColorAt(i,c);c.setHex(hc[(Math.random()*hc.length)|0]);h.setColorAt(i,c)}
+    b.matrixAutoUpdate=h.matrixAutoUpdate=false;g.add(b,h);scene.add(g);rings.push([g,0.1/((r0+r1)/2)])}
+  return dt=>{for(const r of rings)r[0].rotation.y+=r[1]*dt};
+}
+function lights(scene,shadow){
+  scene.add(new T.HemisphereLight(0xdfe4ff,0x403048,0.55));scene.add(new T.AmbientLight(0xffffff,0.12));
+  const fl=new T.DirectionalLight(0xfff6e8,1.05);fl.position.set(6,14,7);
+  if(shadow){fl.castShadow=true;fl.shadow.mapSize.set(1024,1024);const s=fl.shadow.camera;s.left=-5;s.right=5;s.top=5;s.bottom=-5;s.near=1;s.far=40;fl.shadow.bias=-0.0008}
+  scene.add(fl);const f2=new T.DirectionalLight(0xdfe8ff,0.35);f2.position.set(-8,10,-4);scene.add(f2);
+}
+function view(canvas,setup){
+  const r=new T.WebGLRenderer({canvas,antialias:devicePixelRatio<1.5,powerPreference:'high-performance'});let pr=Math.min(devicePixelRatio,1.5);r.setPixelRatio(pr);r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.shadowMap.enabled=true;r.shadowMap.autoUpdate=false;r.shadowMap.needsUpdate=true;
+  const scene=new T.Scene();scene.background=new T.Color(0x0f0a24);scene.fog=new T.Fog(0x0f0a24,30,110);
+  const cam=new T.PerspectiveCamera(42,1,0.05,400);const st={az:0.6,el:0.42,dist:6,auto:!RM,tgt:new T.Vector3(0,0.6,0),vis:false,t:0};
+  const tick=setup(scene,st);
+  function size(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;if(st.shift){const m=w>760;cam.setViewOffset(w,h,m?w*0.2:0,m?0:h*0.22,w,h)}else cam.clearViewOffset();cam.updateProjectionMatrix();render()}
+  function render(){cam.position.set(st.tgt.x+Math.sin(st.az)*Math.cos(st.el)*st.dist,st.tgt.y+Math.sin(st.el)*st.dist,st.tgt.z+Math.cos(st.az)*Math.cos(st.el)*st.dist);cam.lookAt(st.tgt);r.render(scene,cam)}
+  new ResizeObserver(size).observe(canvas);
+  let drag=null;canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,az:st.az,el:st.el};st.auto=false;canvas.style.cursor='grabbing'});
+  addEventListener('pointerup',()=>{if(drag){drag=null;canvas.style.cursor='grab';setTimeout(()=>{st.auto=!RM},2500)}});
+  canvas.addEventListener('pointermove',e=>{if(!drag)return;st.az=drag.az-(e.clientX-drag.x)*0.008;st.el=Math.min(st.elMax||1.35,Math.max(st.elMin||0.12,drag.el+(e.clientY-drag.y)*0.004));if(RM)render()});
+  new IntersectionObserver(es=>{st.vis=es[0].isIntersecting}).observe(canvas);
+  /* 30 fps cap, and step the resolution down if this device is slow */
+  let last=performance.now(),cost=0,n=0;
+  function loop(t){requestAnimationFrame(loop);if(!st.vis||document.hidden){last=t;return}if(t-last<30)return;const dt=Math.min(0.1,(t-last)/1000);last=t;st.t+=dt;
+    if(st.auto)st.az+=dt*(st.spin||0.08);if(tick)tick(dt,st.t);const a=performance.now();render();cost+=performance.now()-a;
+    if(++n===45){if(cost/n>22&&pr>0.6){pr=Math.max(0.6,pr*0.7);r.setPixelRatio(pr);size()}cost=0;n=0}}
+  size();r.shadowMap.needsUpdate=true;if(RM){render();setTimeout(render,300)}else requestAnimationFrame(loop);
+  return {st,render,cam,canvas};
+}
+
+/* hero: the haram at night */
+const startHero=()=>view(document.getElementById('hero3d'),(scene,st)=>{
+  lights(scene,true);
+  const fl=new T.Mesh(new T.CircleGeometry(8.6,128),new T.MeshStandardMaterial({map:marble(),roughness:0.35,metalness:0}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;scene.add(fl);
+  kaaba(scene);surroundings(scene);
+  st.shift=true;st.dist=small?14:12;st.el=small?0.42:0.34;st.elMin=0.2;st.elMax=1.3;st.tgt.set(0,0.6,0);st.spin=0.06;
+  return people(scene,small?900:2200);
+});
+if(window.__live)window.__startHero=startHero;else startHero();
+
+
+/* map: hotels by distance */
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const hotels=Array.from({length:26},(_,i)=>{const m=Math.round((80+Math.pow(rnd(),1.3)*1380)/10)*10;const s=m<350?(rnd()<0.6?5:4):m<800?(rnd()<0.5?4:(rnd()<0.5?5:3)):(rnd()<0.6?3:4);const p=Math.round((s*190+Math.max(0,1600-m)*0.45+rnd()*120)/10)*10;return{n:'فندق تجريبي '+(i+1),m,s,p,a:rnd()*Math.PI*2}});
+const SC=0.0055;const meshes=[];let sel=-1,okv=[];
+const mv=view(document.getElementById('map3d'),(scene,st)=>{
+  lights(scene,false);
+  const fl=new T.Mesh(new T.CircleGeometry(0.75,64),new T.MeshStandardMaterial({map:marble(),roughness:0.4}));fl.rotation.x=-Math.PI/2;fl.position.y=0.001;scene.add(fl);
+  const gr=new T.Mesh(new T.CircleGeometry(12,96),new T.MeshBasicMaterial({color:0x1a1030}));gr.rotation.x=-Math.PI/2;scene.add(gr);
+  kaaba(scene).scale.setScalar(0.45);st.dist=small?13:11;st.el=0.8;st.tgt.set(0,0,0);st.spin=0.1;
+  [200,500,1000,1500].forEach(m=>{const r=m*SC;const ring=new T.Mesh(new T.RingGeometry(r-0.02,r+0.02,128),new T.MeshBasicMaterial({color:0xE0B84A,transparent:true,opacity:0.75,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=0.01;scene.add(ring);const l=label(m<1000?m+' م':(m/1000)+' كم');l.position.set(r,0.35,0);scene.add(l)});
+  hotels.forEach((h,i)=>{const hh=0.25+h.s*0.22;const g=new T.BoxGeometry(0.28,hh,0.28);g.translate(0,hh/2,0);const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color:0x7a45c4,roughness:0.5,transparent:true}));mesh.position.set(Math.cos(h.a)*h.m*SC,0,Math.sin(h.a)*h.m*SC);mesh.userData.i=i;scene.add(mesh);meshes.push(mesh)});
+  /* selected hotel grows, the rest settle back */
+  return dt=>{meshes.forEach((m,i)=>{const tg=i===sel?1.45:1;m.scale.y+=(tg-m.scale.y)*Math.min(1,dt*8);m.scale.x=m.scale.z=1+(m.scale.y-1)*0.5})};
+});
+const dist=document.getElementById('dist'),starsEl=document.getElementById('stars');let fs=0;
+const resEl=document.getElementById('res'),mapLbl=document.getElementById('mapLbl'),lbl0=mapLbl.textContent;
+function paint(){meshes.forEach((m,i)=>{m.material.color.setHex(i===sel?0xffffff:okv[i]?0xc98d12:0x5a4d70);m.material.opacity=okv[i]||i===sel?1:0.3});
+  resEl.querySelectorAll('[data-i]').forEach(r=>r.classList.toggle('sel',+r.dataset.i===sel));
+  const h=hotels[sel];mapLbl.textContent=h?`${h.n} · ${h.s} نجوم · ${h.m} م من الحرم · ${h.p.toLocaleString('en-US')} ريال/ليلة (تجريبي)`:lbl0;mv.render()}
+function pick(i,scroll){sel=i===sel?-1:i;paint();if(scroll&&sel>=0){const r=resEl.querySelector(`[data-i="${sel}"]`);if(r)resEl.scrollTop=r.offsetTop-resEl.offsetTop-40}}
+function filt(){const D=+dist.value;document.getElementById('distV').textContent=D;okv=hotels.map(h=>h.m<=D&&(!fs||h.s===fs));if(sel>=0&&!okv[sel])sel=-1;
+  const list=hotels.map((h,i)=>[h,i]).filter(x=>okv[x[1]]).sort((a,b)=>a[0].m-b[0].m);document.getElementById('cnt').textContent=list.length;
+  resEl.innerHTML=list.length?list.map(([h,i])=>`<div data-i="${i}" tabindex="0" role="button"><span>${h.n} · ${'★'.repeat(h.s)}</span><span>${h.m} م · ${h.p.toLocaleString('en-US')} ريال/ليلة</span></div>`).join(''):'<div>لا يوجد فندق مطابق، جرّب مسافة أكبر</div>';
+  paint()}
+resEl.addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(r)pick(+r.dataset.i)});
+resEl.addEventListener('keydown',e=>{const r=e.target.closest('[data-i]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+r.dataset.i)}});
+{const rc=new T.Raycaster(),v2=new T.Vector2();let dn=null;mv.canvas.addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY]});
+ mv.canvas.addEventListener('click',e=>{if(dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>6)return;const b=mv.canvas.getBoundingClientRect();v2.set((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height)*2+1);rc.setFromCamera(v2,mv.cam);const hit=rc.intersectObjects(meshes)[0];if(hit)pick(hit.object.userData.i,true)})}
+dist.addEventListener('input',filt);
+starsEl.onclick=e=>{const b=e.target.closest('button');if(!b)return;fs=+b.dataset.s;starsEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));filt()};
+filt();
+}
+}
+</script>
+</body>
+</html>
